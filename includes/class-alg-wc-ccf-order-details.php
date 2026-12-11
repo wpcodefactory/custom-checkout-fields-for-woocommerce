@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Order Details Class
  *
- * @version 1.9.4
+ * @version 1.9.8
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -82,7 +82,7 @@ class Alg_WC_CCF_Order_Details {
 	/**
 	 * add_custom_fields_to_order_display.
 	 *
-	 * @version 1.9.4
+	 * @version 1.9.8
 	 * @since   1.0.0
 	 *
 	 * @todo    (dev) `if ( '' != $field_data['label'] || '' != $field_data['_value'] ) { ... }`?
@@ -119,7 +119,7 @@ class Alg_WC_CCF_Order_Details {
 						),
 						$field_data
 					),
-					'%value%' => (
+					'%value%' => esc_html(
 						is_array( $field_data['_value'] ) ?
 						implode( ', ', $field_data['_value'] ) :
 						$field_data['_value']

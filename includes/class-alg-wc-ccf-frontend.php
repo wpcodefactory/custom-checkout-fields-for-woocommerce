@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.9.4
+ * @version 1.9.8
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -806,7 +806,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * update_custom_checkout_fields_order_meta.
 	 *
-	 * @version 1.9.0
+	 * @version 1.9.8
 	 * @since   1.0.0
 	 *
 	 * @todo    (dev) customizable `$value_meta_key`?
@@ -827,7 +827,7 @@ class Alg_WC_CCF_Frontend {
 						$value = (
 							'checkbox' === $type ?
 							$this->get_checkbox_display_value( isset( $_POST[ $option_name ] ), $i ) : // phpcs:ignore WordPress.Security.NonceVerification.Missing
-							wc_clean( wp_unslash( $_POST[ $option_name ] ) ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing
+							wc_clean( str_replace( '<', '&lt;', wp_unslash( $_POST[ $option_name ] ) ) ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing
 						);
 						$value_meta_key = '_' . $option_name;
 						if ( ( $order = wc_get_order( $order_id ) ) ) {

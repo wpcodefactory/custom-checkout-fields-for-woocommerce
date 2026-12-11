@@ -2,8 +2,8 @@
 Contributors: wpcodefactory, anbinder, karzin, omardabbas
 Tags: woocommerce, checkout, ecommerce
 Requires at least: 4.7
-Tested up to: 7.1
-Stable tag: 1.9.7
+Tested up to: 7.2
+Stable tag: 1.9.8
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -104,6 +104,11 @@ Add custom fields to WooCommerce checkout page.
 1. Field options.
 
 == Changelog ==
+
+= 1.9.8 - 11/12/2026 =
+* Dev - Security - Unauthenticated Stored Cross-Site Scripting vulnerability fixed.
+* Tested up to: 7.2.
+* Requires PHP: 7.4.
 
 = 1.9.7 - 23/11/2026 =
 * WC tested up to: 11.3.
