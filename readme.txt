@@ -1,9 +1,8 @@
 === Custom Checkout Fields for WooCommerce ===
 Contributors: wpcodefactory, anbinder, karzin, omardabbas
 Tags: woocommerce, checkout, ecommerce
-Requires at least: 4.7
 Tested up to: 7.2
-Stable tag: 1.9.8
+Stable tag: 1.9.9
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -104,6 +103,11 @@ Add custom fields to WooCommerce checkout page.
 1. Field options.
 
 == Changelog ==
+
+= 1.9.9 - 22/12/2026 =
+* Fix - Missing field visibility checks added. Thanks to Kaito Takemura (toritake000) for reporting this issue.
+* Fix - "Is fee taxable" option fixed.
+* WC tested up to: 11.4.
 
 = 1.9.8 - 11/12/2026 =
 * Dev - Security - Unauthenticated Stored Cross-Site Scripting vulnerability fixed.

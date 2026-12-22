@@ -1,20 +1,22 @@
 <?php
-/*
-Plugin Name: Custom Checkout Fields for WooCommerce
-Plugin URI: https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/
-Description: Add custom fields to WooCommerce checkout page.
-Version: 1.9.8
-Author: WPFactory
-Author URI: https://wpfactory.com
-Requires PHP: 7.4
-Requires at least: 4.7
-Text Domain: custom-checkout-fields-for-woocommerce
-Domain Path: /langs
-WC tested up to: 11.3
-Requires Plugins: woocommerce
-License: GNU General Public License v3.0
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
-*/
+/**
+ * Plugin Name: Custom Checkout Fields for WooCommerce
+ * Plugin URI: https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/
+ * Description: Add custom fields to WooCommerce checkout page.
+ * Version: 1.9.9
+ * Author: WPFactory
+ * Author URI: https://wpfactory.com
+ * Requires PHP: 7.4
+ * Requires at least: 4.7
+ * Text Domain: custom-checkout-fields-for-woocommerce
+ * Domain Path: /langs
+ * WC tested up to: 11.4
+ * Requires Plugins: woocommerce
+ * License: GNU General Public License v3.0
+ * License URI: http://www.gnu.org/licenses/gpl-3.0.html
+ *
+ * @package Algoritmika\WC_Custom_Checkout_Fields
+ */
 
 defined( 'ABSPATH' ) || exit;
 
@@ -38,7 +40,7 @@ if ( 'custom-checkout-fields-for-woocommerce.php' === basename( __FILE__ ) ) {
 	}
 }
 
-defined( 'ALG_WC_CCF_VERSION' ) || define( 'ALG_WC_CCF_VERSION', '1.9.8' );
+defined( 'ALG_WC_CCF_VERSION' ) || define( 'ALG_WC_CCF_VERSION', '1.9.9' );
 
 defined( 'ALG_WC_CCF_FILE' ) || define( 'ALG_WC_CCF_FILE', __FILE__ );
 

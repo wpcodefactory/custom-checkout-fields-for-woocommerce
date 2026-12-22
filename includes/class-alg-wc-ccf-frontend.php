@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.9.8
+ * @version 1.9.9
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -209,7 +209,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * add_fees.
 	 *
-	 * @version 1.9.0
+	 * @version 1.9.9
 	 * @since   1.2.0
 	 *
 	 * @todo    (dev) check why `get_cart_contents_total()` returns wrong value (e.g., `100` -> `99.99`)
@@ -221,6 +221,9 @@ class Alg_WC_CCF_Frontend {
 		// Gather fees
 		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
 			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
+				if ( ! $this->is_visible( $i ) ) {
+					continue;
+				}
 				$fee_value = alg_wc_ccf_get_field_option( 'fee_value', $i, 0 );
 				if ( 0 != $fee_value ) {
 					$do_add = false;
@@ -258,7 +261,7 @@ class Alg_WC_CCF_Frontend {
 						$fees_to_add[] = array(
 							'name'      => $fee_title,
 							'amount'    => $fee_value,
-							'taxable'   => ( isset( $taxable ) ? ( 'yes' === $taxable ) : true ),
+							'taxable'   => ( isset( $fee_taxable ) ? ( 'yes' === $fee_taxable ) : true ),
 							'tax_class' => 'standard',
 						);
 					}
@@ -806,7 +809,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * update_custom_checkout_fields_order_meta.
 	 *
-	 * @version 1.9.8
+	 * @version 1.9.9
 	 * @since   1.0.0
 	 *
 	 * @todo    (dev) customizable `$value_meta_key`?
@@ -816,6 +819,9 @@ class Alg_WC_CCF_Frontend {
 		$fields_data = array();
 		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
 			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
+				if ( ! $this->is_visible( $i ) ) {
+					continue;
+				}
 				$section = alg_wc_ccf_get_field_option( 'section', $i, 'billing' );
 				$type    = alg_wc_ccf_get_field_option( 'type', $i, 'text' );
 				foreach ( $this->get_field_data( $i ) as $key => $data ) {
