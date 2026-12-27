@@ -2,16 +2,16 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Custom Checkout Fields for WooCommerce 1.9.9\n"
+"Project-Id-Version: Custom Checkout Fields for WooCommerce 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/custom-checkout-fields-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T14:35:52+00:00\n"
+"POT-Creation-Date: 2026-12-27T18:15:11+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: custom-checkout-fields-for-woocommerce\n"
 
 #. Plugin Name of the plugin
@@ -39,101 +39,622 @@ msgstr ""
 msgid "https://wpfactory.com"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:197
+#: includes/alg-wc-ccf-functions.php:210
 msgid "Guest"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:335
+#: includes/alg-wc-ccf-functions.php:346
 msgctxt "enhanced select"
 msgid "No matches found"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:336
+#: includes/alg-wc-ccf-functions.php:347
 msgctxt "enhanced select"
 msgid "Please enter 1 or more characters"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:337
+#: includes/alg-wc-ccf-functions.php:348
 msgctxt "enhanced select"
 msgid "Please enter %qty% or more characters"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:338
+#: includes/alg-wc-ccf-functions.php:349
 msgctxt "enhanced select"
 msgid "Please delete 1 character"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:339
+#: includes/alg-wc-ccf-functions.php:350
 msgctxt "enhanced select"
 msgid "Please delete %qty% characters"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:340
+#: includes/alg-wc-ccf-functions.php:351
 msgctxt "enhanced select"
 msgid "Loading more results&hellip;"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:341
+#: includes/alg-wc-ccf-functions.php:352
 msgctxt "enhanced select"
 msgid "Searching&hellip;"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:359
+#: includes/alg-wc-ccf-functions.php:370
 msgid "Now"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:360
+#: includes/alg-wc-ccf-functions.php:371
 msgid "Done"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:361
+#: includes/alg-wc-ccf-functions.php:372
+#: includes/pro/class-alg-wc-ccf-pro-delivery.php:597
+#: includes/settings/alg-wc-ccf-pro-options.php:136
 msgid "Time"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:362
+#: includes/alg-wc-ccf-functions.php:373
 msgid "Hour"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:363
+#: includes/alg-wc-ccf-functions.php:374
 msgid "Minute"
 msgstr ""
 
-#: includes/class-alg-wc-ccf-frontend.php:804
+#: includes/class-alg-wc-ccf-block-checkout.php:101
+msgid "the checkout block does not have this field type"
+msgstr ""
+
+#: includes/class-alg-wc-ccf-block-checkout.php:103
+msgid "the field has no options to choose from"
+msgstr ""
+
+#: includes/class-alg-wc-ccf-block-checkout.php:105
+msgid "the checkout block needs a label"
+msgstr ""
+
+#: includes/class-alg-wc-ccf-block-checkout.php:107
+msgid "the checkout block can not repeat a field for each product"
+msgstr ""
+
+#: includes/class-alg-wc-ccf-block-checkout.php:109
+msgid "fees work on the classic checkout only"
+msgstr ""
+
+#: includes/class-alg-wc-ccf-block-checkout.php:117
+msgid "visibility options work on the classic checkout only, except for user roles"
+msgstr ""
+
+#: includes/class-alg-wc-ccf-customer-details.php:54
+msgid "Checkout fields"
+msgstr ""
+
+#: includes/class-alg-wc-ccf-frontend.php:870
+#: includes/pro/class-alg-wc-ccf-pro-orders-list.php:172
 #: includes/settings/alg-wc-ccf-options.php:308
-#: includes/settings/alg-wc-ccf-options.php:889
+#: includes/settings/alg-wc-ccf-options.php:890
 msgid "Yes"
 msgstr ""
 
-#: includes/class-alg-wc-ccf-frontend.php:805
+#: includes/class-alg-wc-ccf-frontend.php:871
+#: includes/pro/class-alg-wc-ccf-pro-orders-list.php:173
 #: includes/settings/alg-wc-ccf-options.php:314
 msgid "No"
 msgstr ""
 
-#: includes/class-alg-wc-ccf.php:175
+#: includes/class-alg-wc-ccf-privacy.php:64
+msgid "[deleted]"
+msgstr ""
+
+#. Translators: %s: Field name.
+#: includes/class-alg-wc-ccf-privacy.php:116
+#, php-format
+msgid "Removed customer \"%s\""
+msgstr ""
+
+#. Translators: %s: Field label.
+#: includes/class-alg-wc-ccf-validation.php:87
+#: includes/pro/class-alg-wc-ccf-pro-validation.php:77
+#, php-format
+msgid "%s is not valid."
+msgstr ""
+
+#. Translators: %1$s: Field label, %2$d: Number of characters.
+#: includes/class-alg-wc-ccf-validation.php:94
+#, php-format
+msgid "%1$s can have at most %2$d character."
+msgid_plural "%1$s can have at most %2$d characters."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %s: Field label.
+#: includes/class-alg-wc-ccf-validation.php:105
+#, php-format
+msgid "%s must be a number."
+msgstr ""
+
+#. Translators: %1$s: Field label, %2$s: Number.
+#: includes/class-alg-wc-ccf-validation.php:109
+#, php-format
+msgid "%1$s must be %2$s or more."
+msgstr ""
+
+#. Translators: %1$s: Field label, %2$s: Number.
+#: includes/class-alg-wc-ccf-validation.php:113
+#, php-format
+msgid "%1$s must be %2$s or less."
+msgstr ""
+
+#. Translators: %s: Field label.
+#: includes/class-alg-wc-ccf-validation.php:120
+#, php-format
+msgid "%s is not a valid email address."
+msgstr ""
+
+#. Translators: %s: Field label.
+#: includes/class-alg-wc-ccf-validation.php:127
+#, php-format
+msgid "%s is not a valid web address. It must start with https:// or http://."
+msgstr ""
+
+#. Translators: %s: Field label.
+#: includes/class-alg-wc-ccf-validation.php:140
+#, php-format
+msgid "Please choose one of the options for %s."
+msgstr ""
+
+#. Translators: %s: Field label.
+#: includes/class-alg-wc-ccf-validation.php:148
+#: includes/pro/class-alg-wc-ccf-pro-delivery.php:724
+#, php-format
+msgid "Please choose another day for %s."
+msgstr ""
+
+#: includes/class-alg-wc-ccf.php:204
 msgid "Settings"
 msgstr ""
 
-#: includes/class-alg-wc-ccf.php:180
+#: includes/class-alg-wc-ccf.php:209
 msgid "Go Pro"
 msgstr ""
 
-#: includes/class-alg-wc-ccf.php:225
+#: includes/class-alg-wc-ccf.php:254
 #: includes/settings/class-alg-wc-ccf-settings-general.php:65
 #: includes/settings/class-alg-wc-settings-ccf.php:26
 msgid "Custom Checkout Fields"
 msgstr ""
 
-#: includes/class-alg-wc-ccf.php:226
+#: includes/class-alg-wc-ccf.php:255
+#: includes/settings/class-alg-wc-settings-ccf.php:108
 msgid "WooCommerce Additional Checkout Fields Customizer"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-file-upload.php:428
+msgid "Remove"
+msgstr ""
+
+#. Translators: %s: Field label.
+#: includes/pro/class-alg-wc-ccf-file-upload.php:580
+#, php-format
+msgid "The file for &ldquo;%s&rdquo; could not be found. Please upload it again."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-file-upload.php:607
+msgid "Your session has expired. Please reload the page and try again."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-file-upload.php:618
+msgid "Unknown field."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-file-upload.php:623
+msgid "Too many uploads. Please try again later."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-file-upload.php:628
+msgid "No file received."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-file-upload.php:662
+msgid "Uploads are not configured for this field."
+msgstr ""
+
+#. Translators: %s: Maximum file size.
+#: includes/pro/class-alg-wc-ccf-file-upload.php:672
+#: includes/pro/class-alg-wc-ccf-pro-file-field.php:173
+#, php-format
+msgid "File is too large. Maximum size is %s."
+msgstr ""
+
+#. Translators: %s: Allowed file extensions.
+#: includes/pro/class-alg-wc-ccf-file-upload.php:686
+#: includes/pro/class-alg-wc-ccf-pro-file-field.php:171
+#, php-format
+msgid "File type is not allowed. Allowed types: %s."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-file-upload.php:701
+msgid "File contents do not match its extension."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-file-upload.php:714
+msgid "File type is not allowed."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-file-upload.php:721
+msgid "Upload directory is not writable."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-file-upload.php:781
+#: includes/pro/class-alg-wc-ccf-file-upload.php:793
+msgid "Upload failed."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-file-upload.php:946
+#: includes/pro/class-alg-wc-ccf-file-upload.php:952
+#: includes/pro/class-alg-wc-ccf-file-upload.php:957
+msgid "Unknown file."
+msgstr ""
+
+#. Translators: %s: File name.
+#: includes/pro/class-alg-wc-ccf-file-upload.php:1171
+#, php-format
+msgid "%s (file no longer available)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-file-upload.php:1200
+#: includes/pro/class-alg-wc-ccf-file-upload.php:1216
+msgid "File not found."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-file-upload.php:1208
+msgid "You are not allowed to access this file."
+msgstr ""
+
+#. Translators: %s: Field label.
+#: includes/pro/class-alg-wc-ccf-pro-delivery.php:396
+#, php-format
+msgid "Sorry, there is no place left for this %s. Please choose another day or time."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-delivery.php:624
+msgid "Choose a time"
+msgstr ""
+
+#. Translators: %s: Field label.
+#: includes/pro/class-alg-wc-ccf-pro-delivery.php:732
+#, php-format
+msgid "Please choose a time for %s."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-file-field.php:167
+msgid "Uploading&hellip;"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-file-field.php:168
+msgid "Uploaded."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-file-field.php:169
+msgid "Upload failed. Please try again."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-my-account.php:117
+msgid "Change your answers"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-my-account.php:146
+#: includes/settings/class-alg-wc-ccf-settings-general.php:78
+msgid "Save changes"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-my-account.php:178
+msgid "This order can not be changed any more."
+msgstr ""
+
+#. Translators: %s: Field label.
+#: includes/pro/class-alg-wc-ccf-pro-my-account.php:205
+#, php-format
+msgid "%s is a required field."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-my-account.php:261
+msgid "The customer changed the checkout answers."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-my-account.php:264
+msgid "Your changes are saved."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:27
+msgid "The pattern in \"Answer Rules\" is not a valid regular expression, so it is not used."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:60
+msgid "File"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:67
+msgid "File Type Options"
+msgstr ""
+
+#. Translators: %s: Type name.
+#: includes/pro/class-alg-wc-ccf-pro-options.php:70
+#, php-format
+msgid "If %s type is selected."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:71
+msgid "file"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:77
+msgid "Allowed file types"
+msgstr ""
+
+#. Translators: %s: Example extension list.
+#: includes/pro/class-alg-wc-ccf-pro-options.php:80
+#, php-format
+msgid "Comma separated list of extensions, e.g., %s."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:83
+msgid "File types that WordPress does not allow, and file types that can run code (e.g., SVG, HTML, PHP), are always refused."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:89
+msgid "Maximum file size"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:90
+msgid "MB"
+msgstr ""
+
+#. Translators: %s: Server upload limit.
+#: includes/pro/class-alg-wc-ccf-pro-options.php:93
+#, php-format
+msgid "Your server accepts files of up to %s."
+msgstr ""
+
+#. Translators: %s: Shipping method title.
+#: includes/pro/class-alg-wc-ccf-pro-options.php:133
+#, php-format
+msgid "Any \"%s\""
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:174
+msgid "Condition"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:176
+msgid "Field ID"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:178
+msgid "Comparison"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:179
+msgid "Value"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:190
+msgid "Search for a product&hellip;"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:195
+msgid "Remove condition"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:210
+msgid "all of these are true"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:211
+msgid "any of these is true"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:214
+msgid "All or any"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:220
+msgid "Show the field only if"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:221
+msgid "Hide the field if"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:224
+#: includes/settings/alg-wc-ccf-pro-options.php:270
+msgid "Show or hide"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:235
+#: includes/settings/class-alg-wc-settings-ccf.php:244
+msgid "Add condition"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-options.php:236
+msgid "With a condition here, the \"Required\" option above is not used."
+msgstr ""
+
+#. Translators: %d: Field number.
+#: includes/pro/class-alg-wc-ccf-pro-orders-list.php:67
+#, php-format
+msgid "Field #%d"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-orders-list.php:165
+msgid "Today"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-orders-list.php:166
+msgid "Tomorrow"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-orders-list.php:167
+msgid "Next 7 days"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-orders-list.php:168
+msgid "Before today"
+msgstr ""
+
+#. Translators: %s: Field label.
+#: includes/pro/class-alg-wc-ccf-pro-orders-list.php:218
+#, php-format
+msgid "%s: all"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-orders-list.php:232
+#: includes/pro/class-alg-wc-ccf-pro-orders-list.php:325
+msgid "Export checkout fields"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-orders-list.php:356
+msgid "You are not allowed to export orders."
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-orders-list.php:404
+msgid "Order"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-orders-list.php:405
+msgid "Order date"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-orders-list.php:406
+msgid "Status"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-orders-list.php:407
+msgid "Customer"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-orders-list.php:408
+#: includes/settings/alg-wc-ccf-options.php:107
+msgid "Email"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-orders-list.php:409
+#: includes/settings/alg-wc-ccf-options.php:108
+msgid "Phone"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-orders-list.php:410
+msgid "Total"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-rules.php:94
+msgid "Product in the cart"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-rules.php:95
+msgid "Product category in the cart"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-rules.php:96
+msgid "Product tag in the cart"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-rules.php:97
+msgid "Number of items in the cart"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-rules.php:98
+msgid "Payment method"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-rules.php:99
+msgid "Shipping method"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-rules.php:100
+msgid "Another field"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-rules.php:114
+msgid "is"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-rules.php:115
+msgid "is not"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-rules.php:116
+msgid "has an answer"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-rules.php:117
+msgid "is empty"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-rules.php:121
+msgid "is at least"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-rules.php:122
+msgid "is at most"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-rules.php:126
+msgid "is any of"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro-rules.php:127
+msgid "is none of"
+msgstr ""
+
+#. Translators: %s: Field label.
+#: includes/pro/class-alg-wc-ccf-pro-validation.php:52
+#, php-format
+msgid "%s does not match."
+msgstr ""
+
+#. Translators: %s: Field label.
+#: includes/pro/class-alg-wc-ccf-pro-validation.php:63
+#, php-format
+msgid "%s can have letters only."
+msgstr ""
+
+#. Translators: %s: Field label.
+#: includes/pro/class-alg-wc-ccf-pro-validation.php:67
+#, php-format
+msgid "%s can have digits only."
+msgstr ""
+
+#. Translators: %s: Field label.
+#: includes/pro/class-alg-wc-ccf-pro-validation.php:71
+#, php-format
+msgid "%s can have letters and digits only."
+msgstr ""
+
+#. Translators: %1$s: Field label, %2$d: Number of characters.
+#: includes/pro/class-alg-wc-ccf-pro-validation.php:83
+#, php-format
+msgid "%1$s must have exactly %2$d character."
+msgid_plural "%1$s must have exactly %2$d characters."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/pro/class-alg-wc-ccf-pro.php:77
+msgid "rules work on the classic checkout only"
+msgstr ""
+
+#: includes/pro/class-alg-wc-ccf-pro.php:80
+msgid "the answer can be compared with another field on the classic checkout only"
 msgstr ""
 
 #. Translators: %s: Field type.
 #: includes/settings/alg-wc-ccf-options.php:51
+#, php-format
 msgid "For %s field type."
 msgstr ""
 
 #. Translators: %s: Field type.
 #: includes/settings/alg-wc-ccf-options.php:53
+#, php-format
 msgid "Fill this section only if %s type is selected."
 msgstr ""
 
@@ -154,8 +675,8 @@ msgstr ""
 #: includes/settings/alg-wc-ccf-options.php:156
 #: includes/settings/alg-wc-ccf-options.php:440
 #: includes/settings/alg-wc-ccf-options.php:617
-#: includes/settings/class-alg-wc-ccf-settings-general.php:185
-#: includes/settings/class-alg-wc-ccf-settings-general.php:213
+#: includes/settings/class-alg-wc-ccf-settings-general.php:226
+#: includes/settings/class-alg-wc-ccf-settings-general.php:254
 msgid "Enable"
 msgstr ""
 
@@ -221,14 +742,6 @@ msgstr ""
 msgid "State"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:107
-msgid "Email"
-msgstr ""
-
-#: includes/settings/alg-wc-ccf-options.php:108
-msgid "Phone"
-msgstr ""
-
 #: includes/settings/alg-wc-ccf-options.php:109
 msgid "Color"
 msgstr ""
@@ -254,12 +767,12 @@ msgid "Do not duplicate"
 msgstr ""
 
 #: includes/settings/alg-wc-ccf-options.php:123
-#: includes/settings/class-alg-wc-ccf-settings-general.php:193
+#: includes/settings/class-alg-wc-ccf-settings-general.php:234
 msgid "For each product in cart"
 msgstr ""
 
 #: includes/settings/alg-wc-ccf-options.php:124
-#: includes/settings/class-alg-wc-ccf-settings-general.php:199
+#: includes/settings/class-alg-wc-ccf-settings-general.php:240
 msgid "For each product item in cart"
 msgstr ""
 
@@ -290,6 +803,7 @@ msgstr ""
 #. Translators: %s: Multiselect.
 #: includes/settings/alg-wc-ccf-options.php:152
 #: includes/settings/alg-wc-ccf-options.php:181
+#, php-format
 msgid "Ignored for the \"%s\" type."
 msgstr ""
 
@@ -388,7 +902,7 @@ msgstr ""
 
 #: includes/settings/alg-wc-ccf-options.php:251
 #: includes/settings/alg-wc-ccf-options.php:260
-#: includes/settings/alg-wc-ccf-options.php:847
+#: includes/settings/alg-wc-ccf-options.php:848
 msgid "Ignored if set to zero."
 msgstr ""
 
@@ -448,6 +962,7 @@ msgstr ""
 
 #. Translators: %s: URL.
 #: includes/settings/alg-wc-ccf-options.php:332
+#, php-format
 msgid "Visit <a href=\"%s\" target=\"_blank\">documentation on date and time formatting</a> for valid date formats"
 msgstr ""
 
@@ -496,36 +1011,43 @@ msgstr ""
 
 #: includes/settings/alg-wc-ccf-options.php:379
 #: includes/settings/alg-wc-ccf-options.php:395
+#: includes/settings/alg-wc-ccf-pro-options.php:168
 msgid "Sunday"
 msgstr ""
 
 #: includes/settings/alg-wc-ccf-options.php:380
 #: includes/settings/alg-wc-ccf-options.php:396
+#: includes/settings/alg-wc-ccf-pro-options.php:169
 msgid "Monday"
 msgstr ""
 
 #: includes/settings/alg-wc-ccf-options.php:381
 #: includes/settings/alg-wc-ccf-options.php:397
+#: includes/settings/alg-wc-ccf-pro-options.php:170
 msgid "Tuesday"
 msgstr ""
 
 #: includes/settings/alg-wc-ccf-options.php:382
 #: includes/settings/alg-wc-ccf-options.php:398
+#: includes/settings/alg-wc-ccf-pro-options.php:171
 msgid "Wednesday"
 msgstr ""
 
 #: includes/settings/alg-wc-ccf-options.php:383
 #: includes/settings/alg-wc-ccf-options.php:399
+#: includes/settings/alg-wc-ccf-pro-options.php:172
 msgid "Thursday"
 msgstr ""
 
 #: includes/settings/alg-wc-ccf-options.php:384
 #: includes/settings/alg-wc-ccf-options.php:400
+#: includes/settings/alg-wc-ccf-pro-options.php:173
 msgid "Friday"
 msgstr ""
 
 #: includes/settings/alg-wc-ccf-options.php:385
 #: includes/settings/alg-wc-ccf-options.php:401
+#: includes/settings/alg-wc-ccf-pro-options.php:174
 msgid "Saturday"
 msgstr ""
 
@@ -591,6 +1113,7 @@ msgstr ""
 
 #. Translators: %1$s: Date format, %2$s: Asterisk, %3$s: Example.
 #: includes/settings/alg-wc-ccf-options.php:429
+#, php-format
 msgid "In %1$s format, separated by comma. You can use wildcard (%2$s) in dates. E.g.: %3$s"
 msgstr ""
 
@@ -612,12 +1135,14 @@ msgstr ""
 
 #. Translators: %s: URL.
 #: includes/settings/alg-wc-ccf-options.php:450
+#, php-format
 msgid "Visit <a href=\"%s\" target=\"_blank\">timepicker addon options page</a> for valid time formats"
 msgstr ""
 
 #. Translators: %s: Option name.
 #: includes/settings/alg-wc-ccf-options.php:456
 #: includes/settings/alg-wc-ccf-options.php:530
+#, php-format
 msgid "Please note that time formatting here differs from the formatting in \"%s\" option."
 msgstr ""
 
@@ -636,6 +1161,8 @@ msgstr ""
 #: includes/settings/alg-wc-ccf-options.php:482
 #: includes/settings/alg-wc-ccf-options.php:552
 #: includes/settings/alg-wc-ccf-options.php:564
+#: includes/settings/alg-wc-ccf-pro-options.php:143
+#, php-format
 msgid "In %1$s format, e.g.: %2$s"
 msgstr ""
 
@@ -654,6 +1181,7 @@ msgstr ""
 
 #. Translators: %s: URL.
 #: includes/settings/alg-wc-ccf-options.php:525
+#, php-format
 msgid "Visit <a href=\"%s\" target=\"_blank\">timepicker options page</a> for valid time formats"
 msgstr ""
 
@@ -796,7 +1324,7 @@ msgid "Show this field only if cart total is not more than this amount. Ignored 
 msgstr ""
 
 #: includes/settings/alg-wc-ccf-options.php:735
-#: includes/settings/alg-wc-ccf-options.php:875
+#: includes/settings/alg-wc-ccf-options.php:876
 msgid "Add shipping cost to cart total"
 msgstr ""
 
@@ -870,7 +1398,10 @@ msgid "By another field"
 msgstr ""
 
 #. Translators: %s: Field ID example.
+#. Translators: %s: Example.
 #: includes/settings/alg-wc-ccf-options.php:799
+#: includes/settings/alg-wc-ccf-pro-options.php:238
+#, php-format
 msgid "E.g.: %s."
 msgstr ""
 
@@ -878,72 +1409,410 @@ msgstr ""
 msgid "Visibility based on another field value. Enter field ID here."
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:822
+#: includes/settings/alg-wc-ccf-options.php:823
 msgid "Check if not empty"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:823
+#: includes/settings/alg-wc-ccf-options.php:824
 msgid "Check for an exact value"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:827
+#: includes/settings/alg-wc-ccf-options.php:828
 msgid "Exact value. Ignored unless the action is set to \"Check for an exact value\"."
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:839
+#: includes/settings/alg-wc-ccf-options.php:840
 msgid "Fee Options"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:840
+#: includes/settings/alg-wc-ccf-options.php:841
 msgid "In this optional section you can set fees that are added to the cart totals in case if custom field's value is not empty."
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:845
+#: includes/settings/alg-wc-ccf-options.php:846
 msgid "Fee value"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:846
+#: includes/settings/alg-wc-ccf-options.php:847
 msgid "Can be positive or negative."
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:854
+#: includes/settings/alg-wc-ccf-options.php:855
 msgid "Fee type"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:859
+#: includes/settings/alg-wc-ccf-options.php:860
 msgid "Fixed"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:860
+#: includes/settings/alg-wc-ccf-options.php:861
 msgid "Percent"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:864
+#: includes/settings/alg-wc-ccf-options.php:865
 msgid "Percent fee: Cart total"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:865
+#: includes/settings/alg-wc-ccf-options.php:866
 msgid "Used only if \"Percent\" is selected in \"Fee type\"."
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:870
+#: includes/settings/alg-wc-ccf-options.php:871
 msgid "Subtotal before discounts"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:871
+#: includes/settings/alg-wc-ccf-options.php:872
 msgid "Subtotal after discounts"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:881
+#: includes/settings/alg-wc-ccf-options.php:882
 msgid "Fee title"
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:882
+#: includes/settings/alg-wc-ccf-options.php:883
 msgid "Can be empty."
 msgstr ""
 
-#: includes/settings/alg-wc-ccf-options.php:888
+#: includes/settings/alg-wc-ccf-options.php:889
 msgid "Is fee taxable"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:73
+msgid "Place on the checkout"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:74
+msgid "For the classic checkout. The answer is still saved with the section chosen above."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:80
+msgid "In the section chosen above"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:81
+msgid "Above the billing details"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:82
+msgid "Below the customer details"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:83
+msgid "Above the payment methods"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:84
+msgid "Above the terms and conditions"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:85
+msgid "Above the \"Place order\" button"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:89
+msgid "Heading above the field"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:90
+msgid "Fields with the same place and the same heading are shown together, as a section of their own."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:100
+msgid "Delivery and Pickup Dates"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:101
+msgid "For a date field that customers use to choose a delivery or pickup day. Used only for the \"Datepicker\" type, and not together with \"Duplicate\"."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:106
+msgid "Delivery or pickup date"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:107
+msgid "Use this field as a delivery or pickup date"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:113
+msgid "Orders per day"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:114
+msgid "A day with this number of orders can not be chosen any more. Set to zero for no limit."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:121
+msgid "Time slots"
+msgstr ""
+
+#. Translators: %s: Example.
+#: includes/settings/alg-wc-ccf-pro-options.php:124
+#, php-format
+msgid "One per line. You can add the number of orders for the slot, e.g., %s."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:127
+msgid "Leave blank to ask for the day only."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:134
+msgid "Label for the time"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:140
+msgid "Last time for orders of the same day"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:147
+msgid "After this time, an order counts as an order of the next day. Uses the time zone of your site."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:153
+msgid "Preparation days"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:154
+msgid "The number of days you need before the first possible day."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:161
+msgid "Do not count excluded days and dates as preparation days"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:177
+msgid "Price by day"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:179
+msgid "Added to the order total. The title and the tax are set in \"Fee Options\"."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:195
+msgid "Answer Rules"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:196
+msgid "The customer sees a message when the answer does not follow the rule."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:201
+msgid "The answer must have"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:207
+msgid "No rule"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:208
+msgid "Letters only"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:209
+msgid "Digits only"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:210
+msgid "Letters and digits only"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:211
+msgid "An exact length"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:212
+msgid "The same answer as another field, e.g., to confirm the email"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:213
+msgid "A pattern of my own (regular expression)"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:217
+msgid "Exact length"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:218
+msgid "Number of characters."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:219
+msgid "Used only for the \"An exact length\" rule."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:226
+msgid "Same as this field"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:227
+msgid "Enter field ID here."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:228
+msgid "Used only for the \"The same answer as another field\" rule."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:235
+msgid "Pattern"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:241
+msgid "The whole answer must match."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:242
+msgid "Used only for the \"A pattern of my own\" rule."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:249
+msgid "Message"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:250
+msgid "Leave blank for the default message."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:264
+msgid "Rules"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:265
+msgid "Show, hide or require this field by products, categories, tags, number of items, payment method, shipping method, and other fields. Used together with the options above."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:277
+msgid "Required only if"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:292
+msgid "Price per option"
+msgstr ""
+
+#. Translators: %1$s, %2$s, %3$s: Examples.
+#: includes/settings/alg-wc-ccf-pro-options.php:295
+#, php-format
+msgid "For select, multiselect and radio fields. One per line, e.g., %1$s, %2$s for a discount, or %3$s of the cart total."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:306
+msgid "Show the price next to the option"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:312
+msgid "Charge per item"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:313
+msgid "Multiply fixed prices by the number of items in the cart"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:323
+msgid "Orders and My Account"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:328
+msgid "Orders list"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:329
+msgid "Show this field on the orders list, with a filter"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:330
+msgid "The filter is for date, checkbox, select, multiselect and radio fields. You can also export the answers from the orders list."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:336
+msgid "My Account"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:337
+msgid "Let customers change the answer after the order"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:338
+msgid "On the order page of My Account. Not for fields with a price, files and passwords. The order statuses are in the \"General\" section."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:367
+msgid "My Account Options"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:372
+msgid "Customers can change answers while the order is"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:373
+msgid "For the fields that have \"Let customers change the answer after the order\" turned on."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:386
+msgid "File Upload Options"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:387
+msgid "For the fields with the \"File\" type."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:392
+msgid "Attach files to emails"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:393
+msgid "Sends the uploaded files as email attachments. Mail servers can refuse emails with large files."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:399
+msgid "Do not attach"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:400
+msgid "Admin emails only (e.g., \"New order\")"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:401
+msgid "Customer emails only"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:402
+msgid "All order emails"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:406
+msgid "Download links in emails"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:407
+msgid "Show"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:408
+msgid "When this is off, emails show the file name only."
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:414
+msgid "Who can download files"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:420
+msgid "Anyone with the link (customers can open their own files)"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:421
+msgid "Logged-in customer who placed the order, and shop managers"
+msgstr ""
+
+#: includes/settings/alg-wc-ccf-pro-options.php:422
+msgid "Shop managers only"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-field.php:136
+msgid "Classic checkout: shown. Block checkout: shown."
+msgstr ""
+
+#. Translators: %s: Reason.
+#: includes/settings/class-alg-wc-ccf-settings-field.php:139
+#, php-format
+msgid "Classic checkout: shown. Block checkout: not shown, because %s."
 msgstr ""
 
 #: includes/settings/class-alg-wc-ccf-settings-general.php:25
@@ -952,6 +1821,7 @@ msgstr ""
 
 #. Translators: %s: Placeholder list.
 #: includes/settings/class-alg-wc-ccf-settings-general.php:38
+#, php-format
 msgid "Placeholders: %s"
 msgstr ""
 
@@ -969,11 +1839,8 @@ msgstr ""
 
 #. Translators: %s: Button title.
 #: includes/settings/class-alg-wc-ccf-settings-general.php:76
+#, php-format
 msgid "Click \"%s\" after you set this number - new settings sections will be displayed for each field."
-msgstr ""
-
-#: includes/settings/class-alg-wc-ccf-settings-general.php:78
-msgid "Save changes"
 msgstr ""
 
 #: includes/settings/class-alg-wc-ccf-settings-general.php:106
@@ -1008,50 +1875,175 @@ msgid "Add all fields to \"Order Received\" (i.e., \"Thank You\") and \"View Ord
 msgstr ""
 
 #: includes/settings/class-alg-wc-ccf-settings-general.php:179
-msgid "Advanced Options"
+msgid "Checkout Options"
 msgstr ""
 
 #: includes/settings/class-alg-wc-ccf-settings-general.php:184
-msgid "Force fields sort by priority"
+msgid "Check answers"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:185
+msgid "Check the answers when the customer places the order"
 msgstr ""
 
 #: includes/settings/class-alg-wc-ccf-settings-general.php:186
-msgid "Enable this if you are having theme related issues with \"Priority (i.e., order)\" options."
+msgid "The customer sees a message when a number, a date, an email, a web address or a choice is not allowed by the field options."
 msgstr ""
 
 #: includes/settings/class-alg-wc-ccf-settings-general.php:192
+msgid "Fees with the same title"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:193
+msgid "Charge every fee, also when two fields have the same fee title"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:194
+msgid "When this is off, only the first fee with a title is charged."
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:200
+msgid "Block checkout"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:201
+msgid "Show the fields on the block checkout"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:203
+msgid "For text, email, phone, number, URL, search, select, radio and checkbox fields. WooCommerce shows them in the \"Additional order information\" part. The page of each field says if the field can be shown there."
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:206
+msgid "Your checkout page uses the checkout block: without this option, your fields are not shown there."
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:220
+msgid "Advanced Options"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:225
+msgid "Force fields sort by priority"
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:227
+msgid "Enable this if you are having theme related issues with \"Priority (i.e., order)\" options."
+msgstr ""
+
+#: includes/settings/class-alg-wc-ccf-settings-general.php:233
 msgid "Label template for duplicated fields"
 msgstr ""
 
-#: includes/settings/class-alg-wc-ccf-settings-general.php:205
+#: includes/settings/class-alg-wc-ccf-settings-general.php:246
 msgid "Glue"
 msgstr ""
 
-#: includes/settings/class-alg-wc-ccf-settings-general.php:212
+#: includes/settings/class-alg-wc-ccf-settings-general.php:253
 msgid "Hide unrelated type options"
 msgstr ""
 
-#: includes/settings/class-alg-wc-ccf-settings-general.php:219
+#: includes/settings/class-alg-wc-ccf-settings-general.php:260
 msgid "Fields ID"
 msgstr ""
 
 #. Translators: %s: Field ID example.
-#: includes/settings/class-alg-wc-ccf-settings-general.php:222
+#: includes/settings/class-alg-wc-ccf-settings-general.php:263
+#, php-format
 msgid "Will be used in all fields as the middle part of ID, wrapped in the field section, and the field number, e.g., %s."
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-ccf.php:73
+#: includes/settings/class-alg-wc-settings-ccf.php:97
+#: includes/settings/class-alg-wc-settings-ccf.php:125
+msgid "Fields"
+msgstr ""
+
+#. Translators: %s: Version number.
+#: includes/settings/class-alg-wc-settings-ccf.php:112
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:117
+msgid "Documentation"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:118
+msgid "Support"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:121
+msgid "Settings sections"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:191
+msgid "Do more with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:193
+msgid "As many custom fields as you need"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:194
+msgid "Delivery and pickup dates with time slots and a maximum number of orders"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:195
+msgid "File uploads"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:196
+msgid "Rules by product, quantity, payment method, shipping method and other fields"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:197
+msgid "A price for each option, prices per item, and discounts"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:198
+msgid "Answers on the orders list, with filters and CSV export"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:199
+msgid "Customers can change their answers in My Account"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:200
+msgid "More places on the checkout, and your own sections"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:201
+msgid "Rules for the answers, such as digits only or an exact length"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:203
+msgid "Get the Pro version"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:228
+msgid "You will need the Pro version for this option."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:228
+#: includes/settings/class-alg-wc-settings-ccf.php:237
+msgid "Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:239
+msgid "Unlock with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-ccf.php:303
 msgid "Reset Settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-ccf.php:78
+#: includes/settings/class-alg-wc-settings-ccf.php:308
 msgid "Reset section settings"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-ccf.php:79
+#: includes/settings/class-alg-wc-settings-ccf.php:309
 msgid "Reset"
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-ccf.php:80
+#: includes/settings/class-alg-wc-settings-ccf.php:310
 msgid "Check the box and save changes to reset."
 msgstr ""

@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Functions
  *
- * @version 1.8.0
+ * @version 2.0.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -71,13 +71,26 @@ if ( ! function_exists( 'alg_wc_ccf_get_order_fields_data' ) ) {
 	/*
 	 * alg_wc_ccf_get_order_fields_data.
 	 *
-	 * @version 1.8.0
+	 * The values come from the order fields, so that changes made on the order screen are used everywhere.
+	 *
+	 * @version 2.0.0
 	 * @since   1.0.0
 	 *
 	 * @return  array
 	 */
 	function alg_wc_ccf_get_order_fields_data( $order_id ) {
-		return ( ( $order = wc_get_order( $order_id ) ) ? $order->get_meta( '_' . ALG_WC_CCF_ID . '_data' ) : '' );
+		if ( ! ( $order = wc_get_order( $order_id ) ) ) {
+			return '';
+		}
+		$fields_data = $order->get_meta( '_' . ALG_WC_CCF_ID . '_data' );
+		if ( is_array( $fields_data ) ) {
+			foreach ( $fields_data as &$field_data ) {
+				if ( ! empty( $field_data['_value_meta_key'] ) && $order->meta_exists( $field_data['_value_meta_key'] ) ) {
+					$field_data['_value'] = $order->get_meta( $field_data['_value_meta_key'] );
+				}
+			}
+		}
+		return $fields_data;
 	}
 }
 
@@ -85,7 +98,7 @@ if ( ! function_exists( 'alg_wc_ccf_get_select_options' ) ) {
 	/*
 	 * alg_wc_ccf_get_select_options.
 	 *
-	 * @version 1.0.0
+	 * @version 2.0.0
 	 * @since   1.0.0
 	 *
 	 * @return  array
@@ -94,7 +107,7 @@ if ( ! function_exists( 'alg_wc_ccf_get_select_options' ) ) {
 		if ( '' === $select_options_raw ) {
 			return array();
 		}
-		$select_options_raw = array_map( 'trim', explode( PHP_EOL, $select_options_raw ) );
+		$select_options_raw = array_map( 'trim', preg_split( '/\r\n|\r|\n/', $select_options_raw ) );
 		$select_options = array();
 		foreach ( $select_options_raw as $select_options_title ) {
 			$select_options_key = ( $do_sanitize_keys ? sanitize_title( $select_options_title ) : $select_options_title );
@@ -209,29 +222,27 @@ if ( ! function_exists( 'alg_wc_ccf_is_user_role' ) ) {
 	/**
 	 * alg_wc_ccf_is_user_role.
 	 *
-	 * @version 1.0.0
+	 * @version 2.0.0
 	 * @since   1.0.0
 	 *
 	 * @return  bool
 	 */
 	function alg_wc_ccf_is_user_role( $user_roles, $user_id = 0 ) {
 		$_user = ( 0 == $user_id ? wp_get_current_user() : get_user_by( 'id', $user_id ) );
-		if ( ! isset( $_user->roles ) || empty( $_user->roles ) ) {
-			$_user->roles = array( 'guest' );
-		}
-		if ( ! is_array( $_user->roles ) ) {
+		$_roles = ( ! empty( $_user->roles ) ? $_user->roles : array( 'guest' ) ); // Never change the user object itself.
+		if ( ! is_array( $_roles ) ) {
 			return false;
 		}
 		if ( is_array( $user_roles ) ) {
 			if ( in_array( 'administrator', $user_roles ) ) {
 				$user_roles[] = 'super_admin';
 			}
-			$_intersect = array_intersect( $user_roles, $_user->roles );
+			$_intersect = array_intersect( $user_roles, $_roles );
 			return ( ! empty( $_intersect ) );
 		} else {
 			return ( 'administrator' == $user_roles ?
-				( in_array( 'administrator', $_user->roles ) || in_array( 'super_admin', $_user->roles ) ) :
-				( in_array( $user_roles, $_user->roles ) )
+				( in_array( 'administrator', $_roles ) || in_array( 'super_admin', $_roles ) ) :
+				( in_array( $user_roles, $_roles ) )
 			);
 		}
 	}
@@ -362,5 +373,126 @@ if ( ! function_exists( 'alg_wc_ccf_get_datepicker_timepicker_addon_i18n_options
 			'i18n_hour'    => __( 'Hour', 'custom-checkout-fields-for-woocommerce' ),
 			'i18n_minute'  => __( 'Minute', 'custom-checkout-fields-for-woocommerce' ),
 		);
+	}
+}
+
+if ( ! function_exists( 'alg_wc_ccf_get_posted_form' ) ) {
+	/**
+	 * alg_wc_ccf_get_posted_form.
+	 *
+	 * The checkout form as sent by the customer: when the order is placed, or when the totals are refreshed.
+	 *
+	 * @version 2.0.0
+	 * @since   2.0.0
+	 *
+	 * @return  array|false
+	 */
+	function alg_wc_ccf_get_posted_form() {
+		// phpcs:disable WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		if ( isset( $_REQUEST['post_data'] ) && is_string( $_REQUEST['post_data'] ) ) {
+			$form = array();
+			parse_str( wp_unslash( $_REQUEST['post_data'] ), $form );
+			return $form;
+		}
+		if (
+			isset( $_POST['woocommerce-process-checkout-nonce'] ) || isset( $_POST['_wpnonce'], $_POST['payment_method'] ) ||
+			( isset( $_REQUEST['wc-ajax'] ) && 'checkout' === $_REQUEST['wc-ajax'] )
+		) {
+			return wp_unslash( $_POST );
+		}
+		// phpcs:enable WordPress.Security.NonceVerification, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		return false;
+	}
+}
+
+if ( ! function_exists( 'alg_wc_ccf_get_date_format' ) ) {
+	/**
+	 * alg_wc_ccf_get_date_format.
+	 *
+	 * @version 2.0.0
+	 * @since   2.0.0
+	 */
+	function alg_wc_ccf_get_date_format( $field_nr ) {
+		$format = alg_wc_ccf_get_field_option( 'type_datepicker_format', $field_nr, '' );
+		return ( '' == $format ? alg_wc_ccf_get_default_date_format() : $format );
+	}
+}
+
+if ( ! function_exists( 'alg_wc_ccf_get_date_range' ) ) {
+	/**
+	 * alg_wc_ccf_get_date_range.
+	 *
+	 * @version 2.0.0
+	 * @since   2.0.0
+	 *
+	 * @return  array|false First and last day as number of days from today, or false if it can't be read in PHP, e.g., "+1m".
+	 */
+	function alg_wc_ccf_get_date_range( $field_nr ) {
+		$min = alg_wc_ccf_get_field_option( 'type_datepicker_mindate', $field_nr, -365 );
+		$max = alg_wc_ccf_get_field_option( 'type_datepicker_maxdate', $field_nr, 365 );
+		$min = ( '' === trim( (string) $min ) ? 0 : $min );
+		$max = ( '' === trim( (string) $max ) ? 0 : $max );
+		return ( is_numeric( $min ) && is_numeric( $max ) ? array( (int) $min, (int) $max ) : false );
+	}
+}
+
+if ( ! function_exists( 'alg_wc_ccf_parse_date' ) ) {
+	/**
+	 * alg_wc_ccf_parse_date.
+	 *
+	 * Finds the day in a date typed or picked by the customer. The date is in the format (and the language) of the field,
+	 * so each allowed day is written in the same way and compared.
+	 *
+	 * @version 2.0.0
+	 * @since   2.0.0
+	 *
+	 * @param   array|false $range First and last day as number of days from today. By default from the options of the field.
+	 *
+	 * @return  string|false `Y-m-d`, an empty string if it is not an allowed day, or false if it can't be checked.
+	 */
+	function alg_wc_ccf_parse_date( $value, $field_nr, $range = false ) {
+		$range = ( $range ? $range : alg_wc_ccf_get_date_range( $field_nr ) );
+		if ( ! $range || $range[1] - $range[0] > 20000 ) {
+			return false;
+		}
+		// Symbols that the date picker leaves out (see `alg_wc_ccf_date_format_php_to_js()`)
+		$format = preg_replace( '/(?<!\\\\)[NSwWtLoaABgGhHisu]/', '', alg_wc_ccf_get_date_format( $field_nr ) );
+		$value  = trim( preg_replace( '/\s+/', ' ', $value ) );
+		$is_time = ( 'yes' === alg_wc_ccf_get_field_option( 'type_datepicker_timepicker_addon', $field_nr, 'no' ) );
+		$today  = new DateTimeImmutable( 'today', wp_timezone() );
+		for ( $day = $range[0]; $day <= $range[1]; $day++ ) {
+			$date  = $today->modify( ( $day >= 0 ? '+' : '' ) . $day . ' days' );
+			$label = trim( preg_replace( '/\s+/', ' ', wp_date( $format, $date->getTimestamp() ) ) );
+			if ( $label === $value || ( $is_time && 0 === strpos( $value, $label . ' ' ) ) ) {
+				return $date->format( 'Y-m-d' );
+			}
+		}
+		return '';
+	}
+}
+
+if ( ! function_exists( 'alg_wc_ccf_is_date_excluded' ) ) {
+	/**
+	 * alg_wc_ccf_is_date_excluded.
+	 *
+	 * @version 2.0.0
+	 * @since   2.0.0
+	 *
+	 * @param   string $date `Y-m-d`.
+	 */
+	function alg_wc_ccf_is_date_excluded( $date, $field_nr ) {
+		$time = strtotime( $date . ' 12:00:00 UTC' );
+		if (
+			in_array( gmdate( 'w', $time ) + 1, array_map( 'intval', (array) alg_wc_ccf_get_field_option( 'type_datepicker_excludedays', $field_nr, array() ) ), true ) ||
+			in_array( (int) gmdate( 'n', $time ), array_map( 'intval', (array) alg_wc_ccf_get_field_option( 'type_datepicker_excludemonths', $field_nr, array() ) ), true )
+		) {
+			return true;
+		}
+		foreach ( explode( ',', alg_wc_ccf_get_field_option( 'type_datepicker_excludedates', $field_nr, '' ) ) as $template ) {
+			if ( 10 === strlen( $template ) && preg_match( '/^' . str_replace( '\*', '.', preg_quote( $template, '/' ) ) . '$/', $date ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 }

@@ -48,7 +48,7 @@ class Alg_WC_CCF_Settings_Field extends Alg_WC_CCF_Settings_Section {
 		jQuery( document ).ready( function() {
 			// Variables
 			var alg_wc_ccf_field_nr = <?php echo esc_attr( $this->field_nr ); ?>;
-			var alg_wc_ccf_sections = [ 'select', 'checkbox', 'datepicker', 'timepicker' ];
+			var alg_wc_ccf_sections = [ 'select', 'checkbox', 'datepicker', 'timepicker', 'delivery', 'file' ];
 			// On init
 			alg_wc_ccf_handle_sections( jQuery( '#alg_wc_ccf_type_' + alg_wc_ccf_field_nr ).val() );
 			// On change
@@ -57,46 +57,99 @@ class Alg_WC_CCF_Settings_Field extends Alg_WC_CCF_Settings_Section {
 			function alg_wc_ccf_handle_sections( val ) {
 				// Hide all sections
 				alg_wc_ccf_sections.forEach( function( section ) {
-					jQuery( '#alg_wc_ccf_field_type_' + section + '_options_' + alg_wc_ccf_field_nr + '-description' ).prev( 'h2' ).hide();
-					jQuery( '#alg_wc_ccf_field_type_' + section + '_options_' + alg_wc_ccf_field_nr + '-description' ).hide();
-					jQuery( '#alg_wc_ccf_field_type_' + section + '_options_' + alg_wc_ccf_field_nr + '-description' ).next( 'table' ).hide();
+					jQuery( '#alg_wc_ccf_field_type_' + section + '_options_' + alg_wc_ccf_field_nr + '-description' ).closest( '.alg-wc-ccf-card' ).hide();
 				} );
 				// Show corresponding section if necessary
-				var section = false;
+				var sections = [];
 				switch ( val ) {
 					case 'checkbox':
-						section = 'checkbox';
+						sections = [ 'checkbox' ];
 						break;
 					case 'datepicker':
+						sections = [ 'datepicker', 'delivery' ];
+						break;
 					case 'weekpicker':
-						section = 'datepicker';
+						sections = [ 'datepicker' ];
 						break;
 					case 'timepicker':
-						section = 'timepicker';
+						sections = [ 'timepicker' ];
+						break;
+					case 'file':
+						sections = [ 'file' ];
 						break;
 					case 'multiselect':
 					case 'select':
 					case 'radio':
-						section = 'select';
+						sections = [ 'select' ];
 						break;
 				}
-				if ( section ) {
-					jQuery( '#alg_wc_ccf_field_type_' + section + '_options_' + alg_wc_ccf_field_nr + '-description' ).prev( 'h2' ).show();
-					jQuery( '#alg_wc_ccf_field_type_' + section + '_options_' + alg_wc_ccf_field_nr + '-description' ).show();
-					jQuery( '#alg_wc_ccf_field_type_' + section + '_options_' + alg_wc_ccf_field_nr + '-description' ).next( 'table' ).show();
-				}
+				sections.forEach( function( section ) {
+					jQuery( '#alg_wc_ccf_field_type_' + section + '_options_' + alg_wc_ccf_field_nr + '-description' ).closest( '.alg-wc-ccf-card' ).show();
+				} );
 			}
 		} );
 		</script><?php
 	}
 
 	/**
+	 * print_field_ids.
+	 *
+	 * Suggestions for the options that ask for a field ID.
+	 *
+	 * @version 2.0.0
+	 * @since   2.0.0
+	 */
+	function print_field_ids() {
+		$fields = array();
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
+			if ( $i !== (int) $this->field_nr && 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
+				$fields[ alg_wc_ccf_get_field_option( 'section', $i, 'billing' ) . '_' . ALG_WC_CCF_KEY . '_' . $i ] = alg_wc_ccf_get_field_option( 'label', $i, '' );
+			}
+		}
+		foreach ( array( 'billing', 'shipping' ) as $section ) {
+			foreach ( WC()->countries->get_address_fields( '', $section . '_' ) as $id => $field ) {
+				if ( ! isset( $fields[ $id ] ) && false === strpos( $id, ALG_WC_CCF_KEY ) && ! empty( $field['label'] ) ) {
+					$fields[ $id ] = $field['label'];
+				}
+			}
+		}
+		echo '<datalist id="alg-wc-ccf-field-ids">';
+		foreach ( $fields as $id => $label ) {
+			echo '<option value="' . esc_attr( $id ) . '">' . esc_html( wp_strip_all_tags( $label ) ) . '</option>';
+		}
+		echo '</datalist>';
+	}
+
+	/**
+	 * get_block_checkout_note.
+	 *
+	 * @version 2.0.0
+	 * @since   2.0.0
+	 */
+	function get_block_checkout_note() {
+		if ( ! class_exists( 'Alg_WC_CCF_Block_Checkout' ) || 'yes' !== alg_wc_ccf_get_option( 'block_checkout', 'no' ) || 'yes' !== alg_wc_ccf_get_field_option( 'enabled', $this->field_nr, 'no' ) ) {
+			return '';
+		}
+		$reason = Alg_WC_CCF_Block_Checkout::get_reason( $this->field_nr );
+		return (
+			'' === $reason ?
+			__( 'Classic checkout: shown. Block checkout: shown.', 'custom-checkout-fields-for-woocommerce' ) :
+			sprintf(
+				/* Translators: %s: Reason. */
+				__( 'Classic checkout: shown. Block checkout: not shown, because %s.', 'custom-checkout-fields-for-woocommerce' ),
+				$reason
+			)
+		);
+	}
+
+	/**
 	 * get_settings.
 	 *
-	 * @version 1.6.5
+	 * @version 2.0.0
 	 * @since   1.0.0
 	 */
 	function get_settings() {
+		add_action( 'admin_footer', array( $this, 'print_field_ids' ) );
 		if ( 'yes' === alg_wc_ccf_get_option( 'hide_unrelated_type_options', 'no' ) ) {
 			add_action( 'admin_footer', array( $this, 'admin_script' ) );
 		}
@@ -107,6 +160,9 @@ class Alg_WC_CCF_Settings_Field extends Alg_WC_CCF_Settings_Section {
 				$option['title'] .= ' #' . $this->field_nr;
 				$option['desc']  .= ' <code>' .
 					'_' . alg_wc_ccf_get_field_option( 'section', $this->field_nr, 'billing' ) . '_' . ALG_WC_CCF_KEY . '_' . $this->field_nr . '</code>.' . '</em>';
+			}
+			if ( 'type' === $option['id'] ) {
+				$option['desc'] = $this->get_block_checkout_note();
 			}
 			if ( 'multiselect' === $option['type'] && 'wc-product-search' === $option['class'] ) {
 				$product_ids = alg_wc_ccf_get_field_option( $option['id'], $this->field_nr, array() );

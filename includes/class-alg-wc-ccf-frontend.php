@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Frontend Class
  *
- * @version 1.9.9
+ * @version 2.0.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -24,6 +24,7 @@ class Alg_WC_CCF_Frontend {
 	 * @todo    (feature) add fields to "My Account"
 	 */
 	function __construct() {
+		add_filter( 'woocommerce_checkout_posted_data',           array( $this, 'remove_hidden_fields' ) );
 		add_filter( 'woocommerce_checkout_fields',                array( $this, 'add_custom_checkout_fields' ), PHP_INT_MAX );
 		add_filter( 'woocommerce_form_field_' . 'text',           array( $this, 'woocommerce_form_field_type_convert' ), PHP_INT_MAX, 4 );
 		add_filter( 'woocommerce_form_field_' . 'select',         array( $this, 'woocommerce_form_field_type_multiselect' ), PHP_INT_MAX, 4 );
@@ -34,50 +35,85 @@ class Alg_WC_CCF_Frontend {
 		add_filter( 'woocommerce_default_address_fields',         array( $this, 'default_address_fields' ), PHP_INT_MAX );
 		add_filter( 'woocommerce_billing_fields',                 array( $this, 'billing_address_fields' ), PHP_INT_MAX );
 		add_filter( 'woocommerce_shipping_fields',                array( $this, 'shipping_address_fields' ), PHP_INT_MAX );
-		add_filter( 'wp_footer',                                  array( $this, 'visibility_by_field' ), PHP_INT_MAX );
 	}
 
 	/**
-	 * visibility_by_field.
+	 * get_own_field_nr.
 	 *
-	 * @version 1.9.0
-	 * @since   1.6.3
+	 * @version 2.0.0
+	 * @since   2.0.0
 	 *
-	 * @todo    (dev) recheck `change input`?
-	 * @todo    (dev) move this to a JS file
+	 * @return  int Number of the plugin's field with this ID, or 0.
 	 */
-	function visibility_by_field() {
-		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
-			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
-				if ( '' !== ( $visibility_by_field = alg_wc_ccf_get_field_option( 'visibility_by_field', $i, '' ) ) ) {
-					$action      = alg_wc_ccf_get_field_option( 'visibility_by_field_action', $i, 'not_empty' );
-					$exact_value = alg_wc_ccf_get_field_option( 'visibility_by_field_exact_value', $i, '' );
-					$field       = alg_wc_ccf_get_field_option( 'section', $i, 'billing' ) . '_' . ALG_WC_CCF_KEY . '_' . $i . '_field';
-					?><script>
-						jQuery( document ).ready( function () {
-							jQuery( '#<?php echo esc_attr( $visibility_by_field ); ?>' ).on( 'change input', function () {
-								var action = '<?php echo esc_attr( $action ); ?>';
-								var value = ( jQuery( this ).is( ':checkbox' ) ?
-									jQuery( this ).is( ':checked' ) :
-									(
-										(
-											'not_empty' == action &&
-											'' != jQuery( this ).val()
-										) ||
-										(
-											'exact_value' == action &&
-											'<?php echo esc_attr( $exact_value ); ?>' == jQuery( this ).val()
-										)
-									)
-								);
-								jQuery( '#<?php echo esc_attr( $field ); ?>' ).toggle( value );
-							} );
-							jQuery( '#<?php echo esc_attr( $visibility_by_field ); ?>' ).trigger( 'change' );
-						} );
-					</script><?php
-				}
+	function get_own_field_nr( $field_id ) {
+		if ( preg_match( '/^(billing|shipping|account|order)_' . preg_quote( ALG_WC_CCF_KEY, '/' ) . '_(\d+)$/', $field_id, $matches ) ) {
+			$i = (int) $matches[2];
+			if (
+				$i >= 1 && $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ) &&
+				'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) &&
+				$matches[1] === alg_wc_ccf_get_field_option( 'section', $i, 'billing' )
+			) {
+				return $i;
 			}
 		}
+		return 0;
+	}
+
+	/**
+	 * is_hidden_by_field.
+	 *
+	 * Tells if the field was hidden on the checkout page by its "By another field" rule, for the form sent by the customer.
+	 * Same rules as in `alg-wc-ccf-visibility.js`.
+	 *
+	 * @version 2.0.0
+	 * @since   2.0.0
+	 */
+	function is_hidden_by_field( $i ) {
+		if ( ! ( $form = alg_wc_ccf_get_posted_form() ) ) {
+			return false;
+		}
+		return apply_filters( 'alg_wc_ccf_hidden_by_field', $this->is_hidden_by_parent_field( $i, $form ), $i, $form, $this );
+	}
+
+	/**
+	 * is_hidden_by_parent_field.
+	 *
+	 * @version 2.0.0
+	 * @since   2.0.0
+	 */
+	function is_hidden_by_parent_field( $i, $form ) {
+		$parent = alg_wc_ccf_get_field_option( 'visibility_by_field', $i, '' );
+		if ( '' === $parent ) {
+			return false;
+		}
+		$parent_nr   = $this->get_own_field_nr( $parent );
+		$is_checkbox = (
+			$parent_nr ?
+			'checkbox' === alg_wc_ccf_get_field_option( 'type', $parent_nr, 'text' ) :
+			in_array( $parent, array( 'createaccount', 'terms', 'ship-to-different-address-checkbox' ), true )
+		);
+		$name = ( 'ship-to-different-address-checkbox' === $parent ? 'ship_to_different_address' : $parent );
+		if ( ! isset( $form[ $name ] ) ) {
+			// Browsers do not send empty checkboxes, radios and multiselects. An unknown field, or a field that is not on the page, hides nothing.
+			return ( $is_checkbox || ( $parent_nr && $this->is_visible( $parent_nr ) ) );
+		}
+		if ( $is_checkbox ) {
+			return false;
+		}
+		$value = $form[ $name ];
+		return ! $this->do_visibility_by_field_match( $i, trim( is_array( $value ) ? implode( ',', $value ) : $value ) );
+	}
+
+	/**
+	 * is_submitted.
+	 *
+	 * Tells if the field was on the page when the customer sent the form.
+	 *
+	 * @version 2.0.0
+	 * @since   2.0.0
+	 */
+	function is_submitted( $i ) {
+		return ( $this->is_visible( $i ) && ! $this->is_hidden_by_field( $i ) );
 	}
 
 	/**
@@ -138,6 +174,9 @@ class Alg_WC_CCF_Frontend {
 	 * @todo    (dev) `duplicate`: country locale
 	 */
 	function default_address_fields( $fields ) {
+		if ( $this->is_store_api_request() ) {
+			return $fields; // The block checkout sends no answers with the address: a required field would stop every order
+		}
 		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
 			if (
 				'yes' === alg_wc_ccf_get_field_option( 'enabled',   $i, 'no' ) &&
@@ -170,6 +209,17 @@ class Alg_WC_CCF_Frontend {
 			}
 		}
 		return $locale_fields;
+	}
+
+	/**
+	 * is_store_api_request.
+	 *
+	 * @version 2.0.0
+	 * @since   2.0.0
+	 */
+	function is_store_api_request() {
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		return ( isset( $_SERVER['REQUEST_URI'] ) && false !== strpos( rawurldecode( wp_unslash( $_SERVER['REQUEST_URI'] ) ), '/wc/store' ) );
 	}
 
 	/**
@@ -209,7 +259,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * add_fees.
 	 *
-	 * @version 1.9.9
+	 * @version 2.0.0
 	 * @since   1.2.0
 	 *
 	 * @todo    (dev) check why `get_cart_contents_total()` returns wrong value (e.g., `100` -> `99.99`)
@@ -218,28 +268,19 @@ class Alg_WC_CCF_Frontend {
 	 */
 	function add_fees( $cart ) {
 		$fees_to_add = array();
+		$form        = alg_wc_ccf_get_posted_form();
 		// Gather fees
 		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
 			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
-				if ( ! $this->is_visible( $i ) ) {
-					continue;
-				}
 				$fee_value = alg_wc_ccf_get_field_option( 'fee_value', $i, 0 );
 				if ( 0 != $fee_value ) {
+					if ( ! $this->is_submitted( $i ) ) {
+						continue;
+					}
 					$do_add = false;
 					foreach ( $this->get_field_data( $i ) as $key => $data ) {
 						$field_id = alg_wc_ccf_get_field_option( 'section', $i, 'billing' ) . '_' . $key;
-						// Post data
-						if ( isset( $post_data ) || isset( $_REQUEST['post_data'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-							if ( ! isset( $post_data ) ) {
-								$post_data = array();
-								parse_str( wc_clean( wp_unslash( $_REQUEST['post_data'] ) ), $post_data ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-							}
-							if ( ! empty( $post_data[ $field_id ] ) ) {
-								$do_add = true;
-								break;
-							}
-						} elseif ( ! empty( $_REQUEST[ $field_id ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+						if ( false !== $form ? ! empty( $form[ $field_id ] ) : ! empty( $_REQUEST[ $field_id ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 							$do_add = true;
 							break;
 						}
@@ -259,6 +300,7 @@ class Alg_WC_CCF_Frontend {
 						}
 						// Adding fee
 						$fees_to_add[] = array(
+							'id'        => 'alg-wc-ccf-' . $i,
 							'name'      => $fee_title,
 							'amount'    => $fee_value,
 							'taxable'   => ( isset( $fee_taxable ) ? ( 'yes' === $fee_taxable ) : true ),
@@ -269,8 +311,13 @@ class Alg_WC_CCF_Frontend {
 			}
 		}
 		// Add fees
-		if ( ! empty( $fees_to_add ) ) {
-			foreach ( $fees_to_add as $fee_to_add ) {
+		$fees_to_add = apply_filters( 'alg_wc_ccf_fees', $fees_to_add, $cart, $this );
+		$is_same_title = ( 'yes' === alg_wc_ccf_get_option( 'fees_same_title', 'no' ) );
+		foreach ( $fees_to_add as $fee_to_add ) {
+			if ( $is_same_title || ! empty( $fee_to_add['is_own_id'] ) ) {
+				// With an ID of its own, WooCommerce also adds a fee that has the same title as another one
+				$cart->fees_api()->add_fee( $fee_to_add );
+			} else {
 				$cart->add_fee( $fee_to_add['name'], $fee_to_add['amount'], $fee_to_add['taxable'], $fee_to_add['tax_class'] );
 			}
 		}
@@ -279,7 +326,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * get_field.
 	 *
-	 * @version 1.9.4
+	 * @version 2.0.0
 	 * @since   1.0.0
 	 *
 	 * @todo    (dev) `default`: `multiselect`: allow comma-separated list?
@@ -373,7 +420,7 @@ class Alg_WC_CCF_Frontend {
 		}
 
 		// Is fee
-		$is_fee = ( 0 != alg_wc_ccf_get_field_option( 'fee_value', $field_nr, 0 ) );
+		$is_fee = apply_filters( 'alg_wc_ccf_is_fee_field', ( 0 != alg_wc_ccf_get_field_option( 'fee_value', $field_nr, 0 ) ), $field_nr );
 
 		// The field
 		$field = array(
@@ -428,17 +475,14 @@ class Alg_WC_CCF_Frontend {
 			) &&
 			(
 				! isset( $_REQUEST[ $visibility_by_field ] ) || // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-				! $this->do_visibility_by_field_match(
-					$field_nr,
-					sanitize_text_field( wp_unslash( $_REQUEST[ $visibility_by_field ] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-				)
+				$this->is_hidden_by_field( $field_nr )
 			)
 		) {
 			$field['required'] = false;
 		}
 
 		// The end
-		return $field;
+		return apply_filters( 'alg_wc_ccf_field', $field, $field_nr, $data, $this );
 
 	}
 
@@ -465,7 +509,7 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * get_field_data.
 	 *
-	 * @version 1.6.0
+	 * @version 2.0.0
 	 * @since   1.6.0
 	 *
 	 * @todo    (dev) redo into `get_fields()`?
@@ -503,7 +547,7 @@ class Alg_WC_CCF_Frontend {
 				}
 			}
 		}
-		return $data;
+		return apply_filters( 'alg_wc_ccf_field_data', $data, $i );
 	}
 
 	/**
@@ -647,9 +691,32 @@ class Alg_WC_CCF_Frontend {
 	}
 
 	/**
+	 * get_cart_total_for_visibility.
+	 *
+	 * While WooCommerce is calculating the fees, the cart total is not ready yet, and calling
+	 * `calculate_totals()` again would never end. So we sum up the parts that are ready, i.e.,
+	 * products, shipping, and the fees already added by other plugins.
+	 *
+	 * @version 1.9.10
+	 * @since   1.9.10
+	 */
+	function get_cart_total_for_visibility() {
+		$cart = WC()->cart;
+		if ( doing_action( 'woocommerce_cart_calculate_fees' ) ) {
+			return (
+				(float) $cart->get_cart_contents_total() + (float) $cart->get_cart_contents_tax() +
+				(float) $cart->get_shipping_total() + (float) $cart->get_shipping_tax() +
+				array_sum( array_map( 'floatval', wp_list_pluck( $cart->get_fees(), 'amount' ) ) )
+			);
+		}
+		$cart->calculate_totals();
+		return $cart->get_total( 'edit' );
+	}
+
+	/**
 	 * is_visible.
 	 *
-	 * @version 1.7.3
+	 * @version 1.9.10
 	 * @since   1.0.0
 	 *
 	 * @todo    (dev) min/max cart amount: do we need to `WC()->cart->calculate_totals()`?
@@ -750,9 +817,8 @@ class Alg_WC_CCF_Frontend {
 		// Checking min/max cart amount
 		$min_cart_amount = alg_wc_ccf_get_field_option( 'min_cart_amount', $i, 0 );
 		$max_cart_amount = alg_wc_ccf_get_field_option( 'max_cart_amount', $i, 0 );
-		if ( $min_cart_amount > 0 || $max_cart_amount > 0 ) {
-			WC()->cart->calculate_totals();
-			$cart_total = WC()->cart->get_total( 'edit' ) -
+		if ( ( $min_cart_amount > 0 || $max_cart_amount > 0 ) && isset( WC()->cart ) ) {
+			$cart_total = $this->get_cart_total_for_visibility() -
 				( 'no' === alg_wc_ccf_get_field_option( 'cart_total_shipping', $i, 'yes' ) ? ( WC()->cart->get_shipping_total() + WC()->cart->get_shipping_tax() ) : 0 );
 			$cart_total = apply_filters( 'alg_wc_ccf_min_max_cart_amount_cart_total', $cart_total, $i );
 			if ( ( $min_cart_amount > 0 && $cart_total < $min_cart_amount ) || ( $max_cart_amount > 0 && $cart_total > $max_cart_amount ) ) {
@@ -807,9 +873,65 @@ class Alg_WC_CCF_Frontend {
 	}
 
 	/**
+	 * remove_hidden_fields.
+	 *
+	 * WooCommerce saves everything the form sends, so a field hidden by another field is taken out here.
+	 *
+	 * @version 2.0.0
+	 * @since   2.0.0
+	 */
+	function remove_hidden_fields( $data ) {
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
+			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) && $this->is_visible( $i ) && $this->is_hidden_by_field( $i ) ) {
+				$section = alg_wc_ccf_get_field_option( 'section', $i, 'billing' );
+				foreach ( array_keys( $this->get_field_data( $i ) ) as $key ) {
+					unset( $data[ $section . '_' . $key ] );
+				}
+			}
+		}
+		return $data;
+	}
+
+	/**
+	 * sanitize_value.
+	 *
+	 * @version 2.0.0
+	 * @since   2.0.0
+	 */
+	function sanitize_value( $value, $type ) {
+		$value = str_replace( '<', '&lt;', $value );
+		return ( 'textarea' === $type && is_string( $value ) ? sanitize_textarea_field( $value ) : wc_clean( $value ) );
+	}
+
+	/**
+	 * get_order_field_data.
+	 *
+	 * @version 2.0.0
+	 * @since   2.0.0
+	 */
+	function get_order_field_data( $i, $value, $value_meta_key, $data, $order_id ) {
+		$field_data = array(
+			'section'              => alg_wc_ccf_get_field_option( 'section', $i, 'billing' ),
+			'type'                 => alg_wc_ccf_get_field_option( 'type', $i, 'text' ),
+			'label'                => alg_wc_ccf_get_field_option( 'label', $i, '' ),
+			'type_select_options'  => alg_wc_ccf_get_field_option( 'type_select_options', $i, '', 'update_order_meta' ),
+			'type_checkbox_no'     => $this->get_checkbox_display_value( false, $i ),
+			'type_checkbox_yes'    => $this->get_checkbox_display_value( true,  $i ),
+			'_key'                 => ALG_WC_CCF_KEY,
+			'_value_meta_key'      => $value_meta_key,
+			'_field_nr'            => $i,
+			'_value'               => $value,
+			'_key_suffix'          => $data['key_suffix'],
+			'_label_suffix'        => $data['label_suffix'],
+			'_version'             => ALG_WC_CCF_VERSION,
+		);
+		return apply_filters( 'alg_wc_ccf_order_field_data', $field_data, $i, $order_id );
+	}
+
+	/**
 	 * update_custom_checkout_fields_order_meta.
 	 *
-	 * @version 1.9.9
+	 * @version 2.0.0
 	 * @since   1.0.0
 	 *
 	 * @todo    (dev) customizable `$value_meta_key`?
@@ -819,7 +941,7 @@ class Alg_WC_CCF_Frontend {
 		$fields_data = array();
 		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
 			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
-				if ( ! $this->is_visible( $i ) ) {
+				if ( ! $this->is_submitted( $i ) ) {
 					continue;
 				}
 				$section = alg_wc_ccf_get_field_option( 'section', $i, 'billing' );
@@ -828,34 +950,20 @@ class Alg_WC_CCF_Frontend {
 					$option_name = $section . '_' . $key;
 					if (
 						isset( $_POST[ $option_name ] ) || // phpcs:ignore WordPress.Security.NonceVerification.Missing
-						( 'checkbox' === $type && $this->is_visible( $i ) )
+						'checkbox' === $type
 					) {
 						$value = (
 							'checkbox' === $type ?
 							$this->get_checkbox_display_value( isset( $_POST[ $option_name ] ), $i ) : // phpcs:ignore WordPress.Security.NonceVerification.Missing
-							wc_clean( str_replace( '<', '&lt;', wp_unslash( $_POST[ $option_name ] ) ) ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing
+							$this->sanitize_value( wp_unslash( $_POST[ $option_name ] ), $type ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing
 						);
+						$value          = apply_filters( 'alg_wc_ccf_order_value', $value, $i, $option_name, $order_id );
 						$value_meta_key = '_' . $option_name;
 						if ( ( $order = wc_get_order( $order_id ) ) ) {
 							$order->update_meta_data( $value_meta_key, $value );
 							$order->save();
 						}
-						$field_data = array(
-							'section'              => $section,
-							'type'                 => $type,
-							'label'                => alg_wc_ccf_get_field_option( 'label', $i, '' ),
-							'type_select_options'  => alg_wc_ccf_get_field_option( 'type_select_options', $i, '', 'update_order_meta' ),
-							'type_checkbox_no'     => $this->get_checkbox_display_value( false, $i ),
-							'type_checkbox_yes'    => $this->get_checkbox_display_value( true,  $i ),
-							'_key'                 => ALG_WC_CCF_KEY,
-							'_value_meta_key'      => $value_meta_key,
-							'_field_nr'            => $i,
-							'_value'               => $value,
-							'_key_suffix'          => $data['key_suffix'],
-							'_label_suffix'        => $data['label_suffix'],
-							'_version'             => ALG_WC_CCF_VERSION,
-						);
-						$fields_data[] = $field_data;
+						$fields_data[] = $this->get_order_field_data( $i, $value, $value_meta_key, $data, $order_id );
 					}
 				}
 			}

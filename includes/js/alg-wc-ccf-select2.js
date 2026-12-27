@@ -1,13 +1,19 @@
 /**
  * alg-wc-ccf-select2.js
  *
- * @version 1.4.7
+ * @version 2.0.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
  */
 
 jQuery( document ).ready( function() {
+	alg_wc_ccf_init_select2();
+	// WooCommerce prints parts of the checkout again when the totals change
+	jQuery( document.body ).on( 'updated_checkout', alg_wc_ccf_init_select2 );
+} );
+
+function alg_wc_ccf_init_select2() {
 	/**
 	 * Select2.
 	 *
@@ -17,8 +23,12 @@ jQuery( document ).ready( function() {
 	 * @todo    (dev) use `selectWoo` instead of `select2` (optionally)
 	 * @todo    (dev) load full translation files (optionally)
 	 */
-	for ( var i = 0, len = alg_wc_ccf_select2.fields.length; i < len; i++ ) {
-		var alg_wc_ccf_select2_field = alg_wc_ccf_select2.fields[i];
+	alg_wc_ccf_select2.fields.forEach( function( alg_wc_ccf_select2_field ) {
+		var field = jQuery( "#" + alg_wc_ccf_select2_field.field_id );
+		if ( ! field.length || field.data( "alg-wc-ccf-ready" ) ) {
+			return;
+		}
+		field.data( "alg-wc-ccf-ready", true );
 		var atts = {
 			minimumInputLength: alg_wc_ccf_select2_field.minimumInputLength,
 			maximumInputLength: alg_wc_ccf_select2_field.maximumInputLength,
@@ -61,6 +71,6 @@ jQuery( document ).ready( function() {
 					}
 				}
 		}
-		jQuery( "#" + alg_wc_ccf_select2_field.field_id ).select2( atts );
-	}
-} );
+		field.select2( atts );
+	} );
+}

@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Scripts Class
  *
- * @version 1.9.0
+ * @version 2.0.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -32,6 +32,7 @@ class Alg_WC_CCF_Scripts {
 		$this->min_suffix = ( defined( 'WP_DEBUG' ) && true === WP_DEBUG ? '' : '.min' );
 		add_action( 'wp_enqueue_scripts',    array( $this, 'enqueue_frontend_scripts' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_scripts' ) );
+		add_action( 'wp_footer',             array( $this, 'enqueue_visibility_script' ), 5 );
 	}
 
 	/**
@@ -60,15 +61,51 @@ class Alg_WC_CCF_Scripts {
 	}
 
 	/**
+	 * enqueue_visibility_script.
+	 *
+	 * In the footer, because some plugins show the checkout form on other pages.
+	 *
+	 * @version 2.0.0
+	 * @since   2.0.0
+	 */
+	function enqueue_visibility_script() {
+		if ( ! is_checkout() && ! did_action( 'woocommerce_before_checkout_form' ) ) {
+			return;
+		}
+		$rules = array();
+		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
+			if (
+				'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) &&
+				'' !== ( $parent = alg_wc_ccf_get_field_option( 'visibility_by_field', $i, '' ) )
+			) {
+				$rules[] = array(
+					'field'  => alg_wc_ccf_get_field_option( 'section', $i, 'billing' ) . '_' . ALG_WC_CCF_KEY . '_' . $i,
+					'parent' => $parent,
+					'action' => alg_wc_ccf_get_field_option( 'visibility_by_field_action', $i, 'not_empty' ),
+					'value'  => alg_wc_ccf_get_field_option( 'visibility_by_field_exact_value', $i, '' ),
+				);
+			}
+		}
+		if ( empty( $rules ) ) {
+			return;
+		}
+		wp_enqueue_script( 'alg-wc-ccf-visibility',
+			alg_wc_custom_checkout_fields()->plugin_url() . '/includes/js/alg-wc-ccf-visibility' . $this->min_suffix . '.js',
+			array( 'jquery' ),
+			ALG_WC_CCF_VERSION,
+			true
+		);
+		wp_localize_script( 'alg-wc-ccf-visibility', 'alg_wc_ccf_visibility', array( 'rules' => $rules ) );
+	}
+
+	/**
 	 * enqueue_frontend_scripts.
 	 *
-	 * @version 1.7.0
+	 * @version 2.0.0
 	 * @since   1.0.0
-	 *
-	 * @todo    (dev) store `//ajax.googleapis.com/ajax/libs/jqueryui/1.9.0/themes/base/jquery-ui.css` etc. locally?
 	 */
 	function enqueue_frontend_scripts() {
-		if ( ! is_checkout() ) {
+		if ( ! apply_filters( 'alg_wc_ccf_is_form_page', is_checkout() ) ) {
 			return;
 		}
 		$do_load = array(
@@ -110,7 +147,7 @@ class Alg_WC_CCF_Scripts {
 					}
 				}
 				// Fees
-				if ( 0 != alg_wc_ccf_get_field_option( 'fee_value', $i, 0 ) ) {
+				if ( apply_filters( 'alg_wc_ccf_is_fee_field', ( 0 != alg_wc_ccf_get_field_option( 'fee_value', $i, 0 ) ), $i ) ) {
 					$do_load['fees'] = true;
 					$fees_fields[]   = alg_wc_ccf_get_field_option( 'section', $i, 'billing' ) . '_' . ALG_WC_CCF_KEY . '_' . $i;
 				}
@@ -137,7 +174,7 @@ class Alg_WC_CCF_Scripts {
 			wp_enqueue_script( 'jquery-ui-datepicker' );
 			// Style
 			wp_enqueue_style( 'jquery-ui-style',
-				'//ajax.googleapis.com/ajax/libs/jqueryui/1.9.0/themes/base/jquery-ui.css', // phpcs:ignore PluginCheck.CodeAnalysis.EnqueuedResourceOffloading.OffloadedContent
+				WC()->plugin_url() . '/assets/css/jquery-ui/jquery-ui.min.css',
 				array(),
 				ALG_WC_CCF_VERSION
 			);
@@ -152,13 +189,13 @@ class Alg_WC_CCF_Scripts {
 				// Datepicker - Timepicker addon
 				if ( $do_load['datepicker_timepicker_addon'] ) {
 					wp_enqueue_script( 'alg-wc-ccf-datepicker-timepicker-addon',
-						'//cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.js', // phpcs:ignore PluginCheck.CodeAnalysis.EnqueuedResourceOffloading.OffloadedContent
-						array( 'jquery' ),
+						alg_wc_custom_checkout_fields()->plugin_url() . '/includes/lib/timepicker-addon/jquery-ui-timepicker-addon.min.js',
+						array( 'jquery', 'jquery-ui-datepicker' ),
 						ALG_WC_CCF_VERSION,
 						true
 					);
 					wp_enqueue_style( 'alg-wc-ccf-datepicker-timepicker-addon',
-						'//cdnjs.cloudflare.com/ajax/libs/jquery-ui-timepicker-addon/1.6.3/jquery-ui-timepicker-addon.min.css', // phpcs:ignore PluginCheck.CodeAnalysis.EnqueuedResourceOffloading.OffloadedContent
+						alg_wc_custom_checkout_fields()->plugin_url() . '/includes/lib/timepicker-addon/jquery-ui-timepicker-addon.min.css',
 						array(),
 						ALG_WC_CCF_VERSION
 					);

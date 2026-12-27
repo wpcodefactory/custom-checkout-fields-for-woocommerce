@@ -1,13 +1,19 @@
 /**
  * alg-wc-ccf-weekpicker.js
  *
- * @version 1.4.3
+ * @version 2.0.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
  */
 
 jQuery( document ).ready( function() {
+	alg_wc_ccf_init_weekpickers();
+	// WooCommerce prints parts of the checkout again when the totals change
+	jQuery( document.body ).on( 'updated_checkout', alg_wc_ccf_init_weekpickers );
+} );
+
+function alg_wc_ccf_init_weekpickers() {
 	/**
 	 * Weekpicker.
 	 *
@@ -19,6 +25,10 @@ jQuery( document ).ready( function() {
 	 * @todo    (dev) more options from "Datepicker", i.e., "Exclude days", "Exclude months", "Exclude dates", (maybe) "Timepicker addon"
 	 */
 	jQuery( "input[display='week']" ).each( function() {
+		if ( jQuery( this ).data( "alg-wc-ccf-ready" ) ) {
+			return;
+		}
+		jQuery( this ).data( "alg-wc-ccf-ready", true );
 		jQuery( this ).datepicker( {
 			dateFormat:        jQuery( this ).attr( "dateformat" ),
 			minDate:           jQuery( this ).attr( "mindate" ),
@@ -55,4 +65,4 @@ jQuery( document ).ready( function() {
 			},
 		} );
 	} );
-} );
+}

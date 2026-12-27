@@ -1,13 +1,19 @@
 /**
  * alg-wc-ccf-datepicker.js
  *
- * @version 1.5.0
+ * @version 2.0.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
  */
 
 jQuery( document ).ready( function() {
+	alg_wc_ccf_init_datepickers();
+	// WooCommerce prints parts of the checkout again when the totals change
+	jQuery( document.body ).on( 'updated_checkout', alg_wc_ccf_init_datepickers );
+} );
+
+function alg_wc_ccf_init_datepickers() {
 	/**
 	 * Datepicker.
 	 *
@@ -24,6 +30,10 @@ jQuery( document ).ready( function() {
 	 * @todo    (dev) hide weekends with CSS: https://stackoverflow.com/questions/501943/can-the-jquery-ui-datepicker-be-made-to-disable-saturdays-and-sundays-and-holid
 	 */
 	jQuery( "input[display='date']" ).each( function() {
+		if ( jQuery( this ).data( "alg-wc-ccf-ready" ) ) {
+			return;
+		}
+		jQuery( this ).data( "alg-wc-ccf-ready", true );
 		var mindate = jQuery( this ).attr( "mindate" );
 		if ( 'zero' === mindate ) {
 			mindate = 0;
@@ -157,4 +167,4 @@ jQuery( document ).ready( function() {
 		}
 
 	} );
-} );
+}

@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Order Details Class
  *
- * @version 1.9.8
+ * @version 2.0.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -32,12 +32,14 @@ class Alg_WC_CCF_Order_Details {
 		add_action(
 			'woocommerce_admin_billing_fields',
 			array( $this, 'add_custom_billing_fields_to_admin_order_display' ),
-			PHP_INT_MAX
+			PHP_INT_MAX,
+			2
 		);
 		add_action(
 			'woocommerce_admin_shipping_fields',
 			array( $this, 'add_custom_shipping_fields_to_admin_order_display' ),
-			PHP_INT_MAX
+			PHP_INT_MAX,
+			2
 		);
 		add_action(
 			'woocommerce_admin_order_data_after_shipping_address',
@@ -82,12 +84,12 @@ class Alg_WC_CCF_Order_Details {
 	/**
 	 * add_custom_fields_to_order_display.
 	 *
-	 * @version 1.9.8
+	 * @version 2.0.0
 	 * @since   1.0.0
 	 *
 	 * @todo    (dev) `if ( '' != $field_data['label'] || '' != $field_data['_value'] ) { ... }`?
 	 */
-	function add_custom_fields_to_order_display( $order, $section = '', $templates = array( 'before' => '', 'field' => '', 'after' => '' ) ) {
+	function add_custom_fields_to_order_display( $order, $section = '', $templates = array( 'before' => '', 'field' => '', 'after' => '' ), $context = '' ) {
 
 		if ( ! ( $fields_data = alg_wc_ccf_get_order_fields_data( $this->get_order_id( $order ) ) ) ) {
 			return;
@@ -119,10 +121,16 @@ class Alg_WC_CCF_Order_Details {
 						),
 						$field_data
 					),
-					'%value%' => esc_html(
-						is_array( $field_data['_value'] ) ?
-						implode( ', ', $field_data['_value'] ) :
-						$field_data['_value']
+					'%value%' => apply_filters(
+						'alg_wc_ccf_order_field_value_html',
+						nl2br( esc_html(
+							is_array( $field_data['_value'] ) ?
+							implode( ', ', $field_data['_value'] ) :
+							$field_data['_value']
+						), false ),
+						$field_data,
+						$order,
+						$context
 					),
 				);
 
@@ -149,14 +157,18 @@ class Alg_WC_CCF_Order_Details {
 	/**
 	 * add_woocommerce_admin_fields.
 	 *
-	 * @version 1.9.4
+	 * @version 2.0.0
 	 * @since   1.0.0
 	 *
 	 * @todo    (desc) `$fields[ $key ]['show'] = false;`
 	 */
-	function add_woocommerce_admin_fields( $fields, $section ) {
+	function add_woocommerce_admin_fields( $fields, $section, $order = false ) {
 
-		if ( ! ( $order_id = get_the_ID() ) ) {
+		// WooCommerce with its own order tables does not have a post, i.e., `get_the_ID()` is empty there
+		global $theorder;
+		$order    = ( is_a( $order, 'WC_Abstract_Order' ) ? $order : ( is_a( $theorder, 'WC_Abstract_Order' ) ? $theorder : false ) );
+		$order_id = ( $order ? $order->get_id() : get_the_ID() );
+		if ( ! $order_id ) {
 			return $fields;
 		}
 
@@ -239,9 +251,15 @@ class Alg_WC_CCF_Order_Details {
 				$fields[ $key ]['custom_attributes'] = array( 'multiple' => 'multiple' );
 			}
 
+			if ( 'textarea' === $field_data['type'] ) {
+				$fields[ $key ]['update_callback'] = array( $this, 'update_textarea' );
+			}
+
 			if ( ! empty( $options ) ) {
 				$fields[ $key ]['options'] = $options;
 			}
+
+			$fields[ $key ] = apply_filters( 'alg_wc_ccf_admin_order_field', $fields[ $key ], $field_data );
 
 		}
 
@@ -250,23 +268,38 @@ class Alg_WC_CCF_Order_Details {
 	}
 
 	/**
+	 * update_textarea.
+	 *
+	 * The order screen has a one-line box for this field. Saving the order must not remove the line breaks when the text was not changed.
+	 *
+	 * @version 2.0.0
+	 * @since   2.0.0
+	 */
+	function update_textarea( $meta_key, $value, $order ) {
+		$current = (string) $order->get_meta( $meta_key );
+		if ( preg_replace( '/\s+/', '', $current ) !== preg_replace( '/\s+/', '', $value ) ) {
+			$order->update_meta_data( $meta_key, $value );
+		}
+	}
+
+	/**
 	 * add_custom_billing_fields_to_admin_order_display.
 	 *
-	 * @version 1.0.0
+	 * @version 2.0.0
 	 * @since   1.0.0
 	 */
-	function add_custom_billing_fields_to_admin_order_display( $fields ) {
-		return $this->add_woocommerce_admin_fields( $fields, 'billing' );
+	function add_custom_billing_fields_to_admin_order_display( $fields, $order = false ) {
+		return $this->add_woocommerce_admin_fields( $fields, 'billing', $order );
 	}
 
 	/**
 	 * add_custom_shipping_fields_to_admin_order_display.
 	 *
-	 * @version 1.0.0
+	 * @version 2.0.0
 	 * @since   1.0.0
 	 */
-	function add_custom_shipping_fields_to_admin_order_display( $fields ) {
-		return $this->add_woocommerce_admin_fields( $fields, 'shipping' );
+	function add_custom_shipping_fields_to_admin_order_display( $fields, $order = false ) {
+		return $this->add_woocommerce_admin_fields( $fields, 'shipping', $order );
 	}
 
 	/**
@@ -303,7 +336,7 @@ class Alg_WC_CCF_Order_Details {
 				'field'  => alg_wc_ccf_get_option( 'emails_template_field', '<p><strong>%label%:</strong> %value%</p>' ),
 				'after'  => alg_wc_ccf_get_option( 'emails_template_after', '' ),
 			);
-			$this->add_custom_fields_to_order_display( $order, '', $templates );
+			$this->add_custom_fields_to_order_display( $order, '', $templates, 'email' );
 		}
 	}
 

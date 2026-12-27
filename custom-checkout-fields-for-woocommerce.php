@@ -3,11 +3,11 @@
  * Plugin Name: Custom Checkout Fields for WooCommerce
  * Plugin URI: https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/
  * Description: Add custom fields to WooCommerce checkout page.
- * Version: 1.9.9
+ * Version: 2.0.0
  * Author: WPFactory
  * Author URI: https://wpfactory.com
  * Requires PHP: 7.4
- * Requires at least: 4.7
+ * Requires at least: 5.3
  * Text Domain: custom-checkout-fields-for-woocommerce
  * Domain Path: /langs
  * WC tested up to: 11.4
@@ -40,7 +40,7 @@ if ( 'custom-checkout-fields-for-woocommerce.php' === basename( __FILE__ ) ) {
 	}
 }
 
-defined( 'ALG_WC_CCF_VERSION' ) || define( 'ALG_WC_CCF_VERSION', '1.9.9' );
+defined( 'ALG_WC_CCF_VERSION' ) || define( 'ALG_WC_CCF_VERSION', '2.0.0' );
 
 defined( 'ALG_WC_CCF_FILE' ) || define( 'ALG_WC_CCF_FILE', __FILE__ );
 

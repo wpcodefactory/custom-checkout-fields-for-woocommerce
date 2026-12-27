@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Customer Details Class
  *
- * @version 1.7.0
+ * @version 2.0.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -43,13 +43,16 @@ class Alg_WC_CCF_Customer_Details {
 	function add_checkout_custom_fields_customer_meta_fields( $fields ) {
 		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
 			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) ) {
-				if ( 'multiselect' === alg_wc_ccf_get_field_option( 'type', $i, 'text' ) ) {
+				if ( in_array( alg_wc_ccf_get_field_option( 'type', $i, 'text' ), array( 'multiselect', 'file' ), true ) ) {
 					continue;
 				}
 				if ( 'no' === alg_wc_ccf_get_field_option( 'customer_meta_fields', $i, 'yes' ) ) {
 					continue;
 				}
 				$section = alg_wc_ccf_get_field_option( 'section', $i, 'billing' );
+				if ( ! isset( $fields[ $section ]['title'] ) ) {
+					$fields[ $section ]['title'] = __( 'Checkout fields', 'custom-checkout-fields-for-woocommerce' );
+				}
 				$fields[ $section ]['fields'][ $section . '_' . ALG_WC_CCF_KEY . '_' . $i ] = array(
 					'label'       => alg_wc_ccf_get_field_option( 'label', $i, '' ),
 					'description' => alg_wc_ccf_get_field_option( 'description', $i, '' ),
@@ -69,7 +72,7 @@ class Alg_WC_CCF_Customer_Details {
 		// Maybe disable prepopulation
 		$i = explode( '_', $field_key );
 		$i = $i[ count( $i ) - 1 ];
-		if ( 'multiselect' === alg_wc_ccf_get_field_option( 'type', $i, 'text' ) ) {
+		if ( in_array( alg_wc_ccf_get_field_option( 'type', $i, 'text' ), array( 'multiselect', 'file' ), true ) ) {
 			return null;
 		}
 		if ( 'no' === alg_wc_ccf_get_field_option( 'default_prepopulate', $i, 'yes' ) ) {

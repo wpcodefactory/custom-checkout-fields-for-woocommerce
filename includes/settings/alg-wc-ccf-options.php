@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Options
  *
- * @version 1.9.0
+ * @version 2.0.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -812,6 +812,7 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 				'id'       => 'visibility_by_field',
 				'default'  => '',
 				'type'     => 'text',
+				'custom_attributes' => array( 'list' => 'alg-wc-ccf-field-ids' ),
 			),
 			array(
 				'id'       => 'visibility_by_field_action',
@@ -897,6 +898,6 @@ if ( ! function_exists( 'alg_get_wc_ccf_options' ) ) {
 			),
 
 		) );
-		return $options;
+		return apply_filters( 'alg_wc_ccf_field_options', $options );
 	}
 }

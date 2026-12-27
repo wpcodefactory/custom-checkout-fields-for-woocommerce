@@ -20,10 +20,10 @@ class Alg_WC_CCF_Compatibility {
 	 * @version 1.0.0
 	 * @since   1.0.0
 	 *
-	 * @todo    (test) "WooCommerce – Store Exporter" - test if it's still working
+	 * @todo    (test) "WooCommerce - Store Exporter" - test if it's still working
 	 */
 	function __construct() {
-		// "WooCommerce – Store Exporter" plugin - https://wordpress.org/plugins/woocommerce-exporter/
+		// "WooCommerce - Store Exporter" plugin - https://wordpress.org/plugins/woocommerce-exporter/
 		add_filter( 'woo_ce_order_fields', array( $this, 'add_custom_fields_to_store_exporter' ) );
 		add_filter( 'woo_ce_order',        array( $this, 'add_custom_fields_to_store_exporter_order' ), PHP_INT_MAX, 2 );
 	}

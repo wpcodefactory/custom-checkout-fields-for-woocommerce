@@ -2,7 +2,7 @@
 Contributors: wpcodefactory, anbinder, karzin, omardabbas
 Tags: woocommerce, checkout, ecommerce
 Tested up to: 7.2
-Stable tag: 1.9.9
+Stable tag: 2.0.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -83,6 +83,24 @@ Add custom fields to WooCommerce checkout page.
 * Fee title
 * Is fee taxable
 
+= &#9989; Block Checkout =
+
+* Text, email, phone, number, URL, search, select, radio and checkbox fields can be shown on the checkout block. Turn this on in "General > Block checkout". The page of each field says if the field can be shown there.
+* Other field types, fees and most visibility options work on the classic checkout.
+
+= &#9989; Pro Version =
+
+With [Custom Checkout Fields for WooCommerce Pro](https://wpfactory.com/item/custom-checkout-fields-for-woocommerce/) you can add as many fields as you need, and use:
+
+* Delivery and pickup dates: time slots, a maximum number of orders per day or slot, preparation days, a last time for orders of the same day, and prices by day.
+* File uploads.
+* Rules: show, hide or require a field by products, categories, tags, number of items, payment method, shipping method and other fields.
+* A price for each option, prices per item, and discounts.
+* Answers on the orders list, with filters and CSV export.
+* Customers can change their answers in "My Account" until the order gets a status that you choose.
+* More places on the checkout, and your own sections with a heading.
+* Rules for the answers: letters only, digits only, an exact length, the same as another field, or your own pattern.
+
 = &#9989; Feedback =
 
 * We are open to your suggestions and feedback. Thank you for using or trying out one of our plugins!
@@ -103,6 +121,29 @@ Add custom fields to WooCommerce checkout page.
 1. Field options.
 
 == Changelog ==
+
+= 2.0.0 - 27/12/2026 =
+* Fix - "Min cart amount" and "Max cart amount" options stopped the cart and checkout pages from loading.
+* Fix - A required field stopped every order on the block checkout.
+* Fix - Fields are shown on the order screen, and changes made there are used in emails and on order pages.
+* Fix - Fields that the customer can not see are not required, not saved and not charged.
+* Fix - Date, week, time and "Select2" fields work after the checkout is refreshed.
+* Fix - The timepicker addon is loaded from the plugin, not from another website.
+* Dev - "Block checkout" option added: shows the fields on the checkout block.
+* Dev - "Check answers" option added: checks numbers, dates, emails, web addresses and choices when the order is placed.
+* Dev - "Fees with the same title" option added.
+* Dev - Answers are included in the personal data export and erasure tools of WordPress.
+* Dev - Pro: Delivery and pickup dates added: time slots, maximum number of orders, preparation days and prices by day.
+* Dev - Pro: "File" type added.
+* Dev - Pro: Rules added: show, hide or require a field by cart, payment method, shipping method and other fields.
+* Dev - Pro: "Price per option" and "Charge per item" options added.
+* Dev - Pro: Answers on the orders list, with filters and CSV export.
+* Dev - Pro: Customers can change their answers in "My Account".
+* Dev - Pro: "Place on the checkout" and "Heading above the field" options added.
+* Dev - Pro: "Answer Rules" options added.
+* Dev - Settings page restyled. All settings are kept.
+* Dev - All new options are off for current stores.
+* Requires at least: 5.3.
 
 = 1.9.9 - 22/12/2026 =
 * Fix - Missing field visibility checks added. Thanks to Kaito Takemura (toritake000) for reporting this issue.
@@ -175,7 +216,7 @@ Add custom fields to WooCommerce checkout page.
 
 = 1.8.0 - 02/11/2023 =
 * Fix - Duplicate - Extra/unnecessary field removed.
-* Dev – "High-Performance Order Storage (HPOS)" compatibility.
+* Dev - "High-Performance Order Storage (HPOS)" compatibility.
 * WC tested up to: 8.2.
 
 = 1.7.6 - 03/10/2023 =

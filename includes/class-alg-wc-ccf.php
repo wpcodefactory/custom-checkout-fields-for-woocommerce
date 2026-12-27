@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - Main Class
  *
- * @version 1.9.6
+ * @version 2.0.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -19,6 +19,26 @@ final class Alg_WC_CCF {
 	 * @since 1.0.0
 	 */
 	protected static $_instance = null;
+
+	/**
+	 * frontend.
+	 *
+	 * @version 2.0.0
+	 * @since   2.0.0
+	 *
+	 * @var     Alg_WC_CCF_Frontend
+	 */
+	public $frontend;
+
+	/**
+	 * validation.
+	 *
+	 * @version 2.0.0
+	 * @since   2.0.0
+	 *
+	 * @var     Alg_WC_CCF_Validation
+	 */
+	public $validation;
 
 	/**
 	 * Main Alg_WC_CCF Instance.
@@ -87,7 +107,7 @@ final class Alg_WC_CCF {
 	/**
 	 * wc_declare_compatibility.
 	 *
-	 * @version 1.8.0
+	 * @version 2.0.0
 	 * @since   1.8.0
 	 *
 	 * @see     https://developer.woocommerce.com/docs/features/high-performance-order-storage/recipe-book/
@@ -102,6 +122,11 @@ final class Alg_WC_CCF {
 			foreach ( $files as $file ) {
 				\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
 					'custom_order_tables',
+					$file,
+					true
+				);
+				\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
+					'cart_checkout_blocks',
 					$file,
 					true
 				);
@@ -120,12 +145,16 @@ final class Alg_WC_CCF {
 		require_once plugin_dir_path( __FILE__ ) . 'alg-wc-ccf-functions.php';
 		// Core
 		if ( 'yes' === alg_wc_ccf_get_option( 'enabled', 'yes' ) ) {
-			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-ccf-frontend.php';
+			$this->frontend = require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-ccf-frontend.php';
 			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-ccf-scripts.php';
 			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-ccf-customer-details.php';
 			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-ccf-order-details.php';
 			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-ccf-shortcodes.php';
 			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-ccf-compatibility.php';
+			$this->validation = require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-ccf-validation.php';
+			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-ccf-privacy.php';
+			require_once plugin_dir_path( __FILE__ ) . 'class-alg-wc-ccf-block-checkout.php';
+			do_action( 'alg_wc_ccf_core_loaded' );
 		}
 	}
 
@@ -246,10 +275,21 @@ final class Alg_WC_CCF {
 	/**
 	 * version_updated.
 	 *
-	 * @version 1.4.0
+	 * Options that change how orders are checked or charged are on for new stores only.
+	 *
+	 * @version 2.0.0
 	 * @since   1.1.0
 	 */
 	function version_updated() {
+		if (
+			'' === alg_wc_ccf_get_option( 'version', '' ) &&
+			false === alg_wc_ccf_get_option( 'enabled_1', false ) &&
+			false === alg_wc_ccf_get_option( 'enabled', false )
+		) {
+			foreach ( array( 'fees_same_title', 'validate_answers', 'block_checkout', 'hide_unrelated_type_options' ) as $option ) {
+				update_option( ALG_WC_CCF_ID . '_' . $option, 'yes' );
+			}
+		}
 		update_option( ALG_WC_CCF_ID . '_' . 'version', ALG_WC_CCF_VERSION );
 	}
 

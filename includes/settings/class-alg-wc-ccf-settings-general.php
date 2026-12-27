@@ -2,7 +2,7 @@
 /**
  * Custom Checkout Fields for WooCommerce - General Section Settings
  *
- * @version 1.9.4
+ * @version 2.0.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -176,6 +176,47 @@ class Alg_WC_CCF_Settings_General extends Alg_WC_CCF_Settings_Section {
 			),
 
 			array(
+				'title'    => __( 'Checkout Options', 'custom-checkout-fields-for-woocommerce' ),
+				'type'     => 'title',
+				'id'       => 'checkout_options',
+			),
+			array(
+				'title'    => __( 'Check answers', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => __( 'Check the answers when the customer places the order', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'The customer sees a message when a number, a date, an email, a web address or a choice is not allowed by the field options.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'validate_answers',
+				'default'  => 'no',
+				'type'     => 'checkbox',
+			),
+			array(
+				'title'    => __( 'Fees with the same title', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => __( 'Charge every fee, also when two fields have the same fee title', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => __( 'When this is off, only the first fee with a title is charged.', 'custom-checkout-fields-for-woocommerce' ),
+				'id'       => 'fees_same_title',
+				'default'  => 'no',
+				'type'     => 'checkbox',
+			),
+			array(
+				'title'    => __( 'Block checkout', 'custom-checkout-fields-for-woocommerce' ),
+				'desc'     => __( 'Show the fields on the block checkout', 'custom-checkout-fields-for-woocommerce' ),
+				'desc_tip' => (
+					__( 'For text, email, phone, number, URL, search, select, radio and checkbox fields. WooCommerce shows them in the "Additional order information" part. The page of each field says if the field can be shown there.', 'custom-checkout-fields-for-woocommerce' ) .
+					(
+						'yes' !== alg_wc_ccf_get_option( 'block_checkout', 'no' ) && class_exists( 'Alg_WC_CCF_Block_Checkout' ) && Alg_WC_CCF_Block_Checkout::is_block_checkout_page() ?
+						' <strong>' . __( 'Your checkout page uses the checkout block: without this option, your fields are not shown there.', 'custom-checkout-fields-for-woocommerce' ) . '</strong>' :
+						''
+					)
+				),
+				'id'       => 'block_checkout',
+				'default'  => 'no',
+				'type'     => 'checkbox',
+			),
+			array(
+				'type'     => 'sectionend',
+				'id'       => 'checkout_options',
+			),
+
+			array(
 				'title'               => __( 'Advanced Options', 'custom-checkout-fields-for-woocommerce' ),
 				'type'                => 'title',
 				'id'                  => 'advanced_options',
@@ -235,7 +276,7 @@ class Alg_WC_CCF_Settings_General extends Alg_WC_CCF_Settings_Section {
 			),
 
 		);
-		return $settings;
+		return apply_filters( 'alg_wc_ccf_general_options', $settings );
 	}
 
 }
