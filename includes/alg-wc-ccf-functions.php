@@ -117,6 +117,36 @@ if ( ! function_exists( 'alg_wc_ccf_get_select_options' ) ) {
 	}
 }
 
+if ( ! function_exists( 'alg_wc_ccf_add_saved_options' ) ) {
+	/**
+	 * alg_wc_ccf_add_saved_options.
+	 *
+	 * Adds the saved answer to the options of a select box when it is not one of them, e.g., an empty answer, or an answer typed by the customer.
+	 * Otherwise the browser selects the first option, and saving the form replaces the answer.
+	 *
+	 * @version 2.0.1
+	 * @since   2.0.1
+	 *
+	 * @return  array
+	 */
+	function alg_wc_ccf_add_saved_options( $options, $value, $is_country = false ) {
+		foreach ( (array) $value as $answer ) {
+			if ( ! is_scalar( $answer ) || array_key_exists( (string) $answer, $options ) ) {
+				continue;
+			}
+			if ( '' === (string) $answer ) {
+				if ( ! is_array( $value ) ) {
+					$options = array( '' => __( 'No answer', 'custom-checkout-fields-for-woocommerce' ) ) + $options;
+				}
+				continue;
+			}
+			$countries          = ( $is_country ? WC()->countries->get_countries() : array() );
+			$options[ $answer ] = ( isset( $countries[ $answer ] ) ? $countries[ $answer ] : str_replace( '&lt;', '<', $answer ) );
+		}
+		return $options;
+	}
+}
+
 if ( ! function_exists( 'alg_wc_ccf_get_product_terms' ) ) {
 	/**
 	 * alg_wc_ccf_get_product_terms.

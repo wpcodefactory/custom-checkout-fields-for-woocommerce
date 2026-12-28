@@ -2,7 +2,7 @@
 Contributors: wpcodefactory, anbinder, karzin, omardabbas
 Tags: woocommerce, checkout, ecommerce
 Tested up to: 7.2
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -121,6 +121,17 @@ With [Custom Checkout Fields for WooCommerce Pro](https://wpfactory.com/item/cus
 1. Field options.
 
 == Changelog ==
+
+= 2.0.1 - 28/12/2026 =
+* Fix - Order screen: an empty answer, or an answer typed by the customer, was replaced with the first option when the order was saved.
+* Fix - "Shipping" section: fields were charged and saved when "Ship to a different address?" was not ticked.
+* Fix - "By another field": the order total was not refreshed when a field with a fee was hidden or shown.
+* Fix - "By another field": did not work together with "For each product in cart" and "For each product item in cart".
+* Fix - Weekpicker: the whole week is saved, by the "First week day" option.
+* Fix - "Select2" did not work on fields that are shown for each product.
+* Fix - Pro: Rules ignore the fields of a closed shipping form.
+* Fix - Pro: "Change your answers" in "My Account" keeps the answers typed by the customer.
+* Dev - Pro: WPFactory Key Manager - Library updated (to v1.1.3).
 
 = 2.0.0 - 27/12/2026 =
 * Fix - "Min cart amount" and "Max cart amount" options stopped the cart and checkout pages from loading.

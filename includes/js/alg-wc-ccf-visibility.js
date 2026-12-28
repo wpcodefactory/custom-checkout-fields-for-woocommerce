@@ -28,16 +28,35 @@ jQuery( function ( $ ) {
 		return ( 'exact_value' === rule.action ? value === rule.value : '' !== value );
 	}
 
-	function update() {
-		alg_wc_ccf_visibility.rules.forEach( function ( rule ) {
-			var parent = findParent( rule.parent );
-			if ( parent.length ) {
-				$( document.getElementById( rule.field + '_field' ) ).toggle( isMatch( rule, parent ) );
-			}
+	// All parts of a field: also the copies made for each product
+	function rows( id ) {
+		return $( '[id^="' + id + '"][id$="_field"]' ).filter( function () {
+			return ( id + '_field' === this.id || 0 === this.id.indexOf( id + '_' ) );
 		} );
 	}
 
-	$( document.body ).on( 'change input', 'input, select, textarea', update ).on( 'updated_checkout', update );
+	function update() {
+		var isFeeChanged = false;
+		alg_wc_ccf_visibility.rules.forEach( function ( rule ) {
+			var parent = findParent( rule.parent );
+			if ( parent.length ) {
+				var row = rows( rule.field ), isShown = isMatch( rule, parent );
+				if ( row.length && ( 'none' !== row[0].style.display ) !== isShown && row.find( '.alg_wc_ccf_fee' ).length ) {
+					isFeeChanged = true;
+				}
+				row.toggle( isShown );
+			}
+		} );
+		return isFeeChanged;
+	}
+
+	function updateWithTotals() {
+		if ( update() ) {
+			$( document.body ).trigger( 'update_checkout' ); // A shown or hidden field can have a fee
+		}
+	}
+
+	$( document.body ).on( 'change input', 'input, select, textarea', updateWithTotals ).on( 'updated_checkout', update );
 	update();
 
 } );

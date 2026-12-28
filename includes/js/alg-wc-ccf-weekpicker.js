@@ -52,12 +52,21 @@ function alg_wc_ccf_init_weekpickers() {
 				} );
 			},
 			onClose:           function( dateText, inst ) {
-				var date = jQuery( this ).datepicker( "getDate" );
-				if ( null != date ) {
-					var dateFormat       = inst.settings.dateFormat || jQuery( this ).datepicker._defaults.dateFormat;
-					var endDate          = new Date( date.getFullYear(), date.getMonth(), date.getDate() - date.getDay() + 6 );
-					var endDateFormatted = jQuery.datepicker.formatDate( dateFormat, endDate, inst.settings );
-					jQuery( this ).val( dateText + " - " + endDateFormatted );
+				var input = jQuery( this ), dateFormat = input.datepicker( "option", "dateFormat" ), date = null;
+				try {
+					date = jQuery.datepicker.parseDate( dateFormat, dateText, inst.settings );
+				} catch ( e ) {
+					// The box has a week already
+				}
+				if ( date ) {
+					var firstDay = parseInt( input.datepicker( "option", "firstDay" ), 10 ) || 0;
+					var start    = new Date( date.getFullYear(), date.getMonth(), date.getDate() - ( date.getDay() - firstDay + 7 ) % 7 );
+					var end      = new Date( start.getFullYear(), start.getMonth(), start.getDate() + 6 );
+					input.val(
+						jQuery.datepicker.formatDate( dateFormat, start, inst.settings ) + " - " +
+						jQuery.datepicker.formatDate( dateFormat, end, inst.settings )
+					);
+					inst.settings.defaultDate = start; // The calendar opens at the chosen week
 				}
 				// disable live listeners so they don't impact other instances
 				jQuery( "body" ).off( "mousemove",  ".ui-datepicker-calendar tbody tr" );

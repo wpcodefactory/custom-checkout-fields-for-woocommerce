@@ -95,7 +95,8 @@ class Alg_WC_CCF_Frontend {
 		$name = ( 'ship-to-different-address-checkbox' === $parent ? 'ship_to_different_address' : $parent );
 		if ( ! isset( $form[ $name ] ) ) {
 			// Browsers do not send empty checkboxes, radios and multiselects. An unknown field, or a field that is not on the page, hides nothing.
-			return ( $is_checkbox || ( $parent_nr && $this->is_visible( $parent_nr ) ) );
+			// A field shown for each product does not have an answer with this name.
+			return ( $is_checkbox || ( $parent_nr && 'no' === alg_wc_ccf_get_field_option( 'duplicate', $parent_nr, 'no' ) && $this->is_visible( $parent_nr ) ) );
 		}
 		if ( $is_checkbox ) {
 			return false;
@@ -113,7 +114,24 @@ class Alg_WC_CCF_Frontend {
 	 * @since   2.0.0
 	 */
 	function is_submitted( $i ) {
-		return ( $this->is_visible( $i ) && ! $this->is_hidden_by_field( $i ) );
+		return ( $this->is_visible( $i ) && ! $this->is_in_closed_shipping_form( $i ) && ! $this->is_hidden_by_field( $i ) );
+	}
+
+	/**
+	 * is_in_closed_shipping_form.
+	 *
+	 * The browser sends the shipping fields also when "Ship to a different address?" is not ticked, but the customer did not see them.
+	 *
+	 * @version 2.0.1
+	 * @since   2.0.1
+	 */
+	function is_in_closed_shipping_form( $i ) {
+		return (
+			'shipping' === alg_wc_ccf_get_field_option( 'section', $i, 'billing' ) &&
+			( $form = alg_wc_ccf_get_posted_form() ) &&
+			empty( $form['ship_to_different_address'] ) &&
+			apply_filters( 'alg_wc_ccf_is_in_shipping_form', true, $i )
+		);
 	}
 
 	/**
@@ -875,14 +893,14 @@ class Alg_WC_CCF_Frontend {
 	/**
 	 * remove_hidden_fields.
 	 *
-	 * WooCommerce saves everything the form sends, so a field hidden by another field is taken out here.
+	 * WooCommerce saves everything the form sends, so a field that the customer did not see is taken out here.
 	 *
 	 * @version 2.0.0
 	 * @since   2.0.0
 	 */
 	function remove_hidden_fields( $data ) {
 		for ( $i = 1; $i <= apply_filters( 'alg_wc_ccf_total_fields', 1 ); $i++ ) {
-			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) && $this->is_visible( $i ) && $this->is_hidden_by_field( $i ) ) {
+			if ( 'yes' === alg_wc_ccf_get_field_option( 'enabled', $i, 'no' ) && $this->is_visible( $i ) && ! $this->is_submitted( $i ) ) {
 				$section = alg_wc_ccf_get_field_option( 'section', $i, 'billing' );
 				foreach ( array_keys( $this->get_field_data( $i ) ) as $key ) {
 					unset( $data[ $section . '_' . $key ] );

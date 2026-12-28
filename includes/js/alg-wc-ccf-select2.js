@@ -24,8 +24,12 @@ function alg_wc_ccf_init_select2() {
 	 * @todo    (dev) load full translation files (optionally)
 	 */
 	alg_wc_ccf_select2.fields.forEach( function( alg_wc_ccf_select2_field ) {
-		var field = jQuery( "#" + alg_wc_ccf_select2_field.field_id );
-		if ( ! field.length || field.data( "alg-wc-ccf-ready" ) ) {
+		// Also the copies made for each product
+		var id    = alg_wc_ccf_select2_field.field_id;
+		var field = jQuery( "#" + id + ", select[id^='" + id + "_']" ).filter( function() {
+			return ! jQuery( this ).data( "alg-wc-ccf-ready" );
+		} );
+		if ( ! field.length ) {
 			return;
 		}
 		field.data( "alg-wc-ccf-ready", true );
@@ -71,6 +75,8 @@ function alg_wc_ccf_init_select2() {
 					}
 				}
 		}
-		field.select2( atts );
+		field.each( function() {
+			jQuery( this ).select2( atts );
+		} );
 	} );
 }

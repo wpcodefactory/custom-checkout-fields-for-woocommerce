@@ -42,9 +42,6 @@ class Alg_WC_CCF_Validation {
 				continue;
 			}
 			$section = alg_wc_ccf_get_field_option( 'section', $i, 'billing' );
-			if ( 'shipping' === $section && empty( $data['ship_to_different_address'] ) ) {
-				continue; // The customer did not see this field
-			}
 			foreach ( array_keys( $frontend->get_field_data( $i ) ) as $key ) {
 				$field_id = $section . '_' . $key;
 				$message  = $this->validate_value( ( isset( $form[ $field_id ] ) ? $form[ $field_id ] : '' ), $i, $field_id, $form );

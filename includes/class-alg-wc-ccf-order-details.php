@@ -255,8 +255,8 @@ class Alg_WC_CCF_Order_Details {
 				$fields[ $key ]['update_callback'] = array( $this, 'update_textarea' );
 			}
 
-			if ( ! empty( $options ) ) {
-				$fields[ $key ]['options'] = $options;
+			if ( 'select' === $type ) {
+				$fields[ $key ]['options'] = alg_wc_ccf_add_saved_options( $options, $field_data['_value'], 'country' === $field_data['type'] );
 			}
 
 			$fields[ $key ] = apply_filters( 'alg_wc_ccf_admin_order_field', $fields[ $key ], $field_data );

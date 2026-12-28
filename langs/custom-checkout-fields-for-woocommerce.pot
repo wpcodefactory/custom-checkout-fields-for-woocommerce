@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Custom Checkout Fields for WooCommerce 2.0.0\n"
+"Project-Id-Version: Custom Checkout Fields for WooCommerce 2.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/custom-checkout-fields-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27T18:15:11+00:00\n"
+"POT-Creation-Date: 2026-12-28T06:20:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: custom-checkout-fields-for-woocommerce\n"
@@ -39,64 +39,68 @@ msgstr ""
 msgid "https://wpfactory.com"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:210
+#: includes/alg-wc-ccf-functions.php:139
+msgid "No answer"
+msgstr ""
+
+#: includes/alg-wc-ccf-functions.php:240
 msgid "Guest"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:346
+#: includes/alg-wc-ccf-functions.php:376
 msgctxt "enhanced select"
 msgid "No matches found"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:347
+#: includes/alg-wc-ccf-functions.php:377
 msgctxt "enhanced select"
 msgid "Please enter 1 or more characters"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:348
+#: includes/alg-wc-ccf-functions.php:378
 msgctxt "enhanced select"
 msgid "Please enter %qty% or more characters"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:349
+#: includes/alg-wc-ccf-functions.php:379
 msgctxt "enhanced select"
 msgid "Please delete 1 character"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:350
+#: includes/alg-wc-ccf-functions.php:380
 msgctxt "enhanced select"
 msgid "Please delete %qty% characters"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:351
+#: includes/alg-wc-ccf-functions.php:381
 msgctxt "enhanced select"
 msgid "Loading more results&hellip;"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:352
+#: includes/alg-wc-ccf-functions.php:382
 msgctxt "enhanced select"
 msgid "Searching&hellip;"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:370
+#: includes/alg-wc-ccf-functions.php:400
 msgid "Now"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:371
+#: includes/alg-wc-ccf-functions.php:401
 msgid "Done"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:372
+#: includes/alg-wc-ccf-functions.php:402
 #: includes/pro/class-alg-wc-ccf-pro-delivery.php:597
 #: includes/settings/alg-wc-ccf-pro-options.php:136
 msgid "Time"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:373
+#: includes/alg-wc-ccf-functions.php:403
 msgid "Hour"
 msgstr ""
 
-#: includes/alg-wc-ccf-functions.php:374
+#: includes/alg-wc-ccf-functions.php:404
 msgid "Minute"
 msgstr ""
 
@@ -128,14 +132,14 @@ msgstr ""
 msgid "Checkout fields"
 msgstr ""
 
-#: includes/class-alg-wc-ccf-frontend.php:870
+#: includes/class-alg-wc-ccf-frontend.php:888
 #: includes/pro/class-alg-wc-ccf-pro-orders-list.php:172
 #: includes/settings/alg-wc-ccf-options.php:308
 #: includes/settings/alg-wc-ccf-options.php:890
 msgid "Yes"
 msgstr ""
 
-#: includes/class-alg-wc-ccf-frontend.php:871
+#: includes/class-alg-wc-ccf-frontend.php:889
 #: includes/pro/class-alg-wc-ccf-pro-orders-list.php:173
 #: includes/settings/alg-wc-ccf-options.php:314
 msgid "No"
@@ -152,14 +156,14 @@ msgid "Removed customer \"%s\""
 msgstr ""
 
 #. Translators: %s: Field label.
-#: includes/class-alg-wc-ccf-validation.php:87
+#: includes/class-alg-wc-ccf-validation.php:84
 #: includes/pro/class-alg-wc-ccf-pro-validation.php:77
 #, php-format
 msgid "%s is not valid."
 msgstr ""
 
 #. Translators: %1$s: Field label, %2$d: Number of characters.
-#: includes/class-alg-wc-ccf-validation.php:94
+#: includes/class-alg-wc-ccf-validation.php:91
 #, php-format
 msgid "%1$s can have at most %2$d character."
 msgid_plural "%1$s can have at most %2$d characters."
@@ -167,43 +171,43 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: %s: Field label.
-#: includes/class-alg-wc-ccf-validation.php:105
+#: includes/class-alg-wc-ccf-validation.php:102
 #, php-format
 msgid "%s must be a number."
 msgstr ""
 
 #. Translators: %1$s: Field label, %2$s: Number.
-#: includes/class-alg-wc-ccf-validation.php:109
+#: includes/class-alg-wc-ccf-validation.php:106
 #, php-format
 msgid "%1$s must be %2$s or more."
 msgstr ""
 
 #. Translators: %1$s: Field label, %2$s: Number.
-#: includes/class-alg-wc-ccf-validation.php:113
+#: includes/class-alg-wc-ccf-validation.php:110
 #, php-format
 msgid "%1$s must be %2$s or less."
 msgstr ""
 
 #. Translators: %s: Field label.
-#: includes/class-alg-wc-ccf-validation.php:120
+#: includes/class-alg-wc-ccf-validation.php:117
 #, php-format
 msgid "%s is not a valid email address."
 msgstr ""
 
 #. Translators: %s: Field label.
-#: includes/class-alg-wc-ccf-validation.php:127
+#: includes/class-alg-wc-ccf-validation.php:124
 #, php-format
 msgid "%s is not a valid web address. It must start with https:// or http://."
 msgstr ""
 
 #. Translators: %s: Field label.
-#: includes/class-alg-wc-ccf-validation.php:140
+#: includes/class-alg-wc-ccf-validation.php:137
 #, php-format
 msgid "Please choose one of the options for %s."
 msgstr ""
 
 #. Translators: %s: Field label.
-#: includes/class-alg-wc-ccf-validation.php:148
+#: includes/class-alg-wc-ccf-validation.php:145
 #: includes/pro/class-alg-wc-ccf-pro-delivery.php:724
 #, php-format
 msgid "Please choose another day for %s."
@@ -342,26 +346,26 @@ msgstr ""
 msgid "Change your answers"
 msgstr ""
 
-#: includes/pro/class-alg-wc-ccf-pro-my-account.php:146
+#: includes/pro/class-alg-wc-ccf-pro-my-account.php:149
 #: includes/settings/class-alg-wc-ccf-settings-general.php:78
 msgid "Save changes"
 msgstr ""
 
-#: includes/pro/class-alg-wc-ccf-pro-my-account.php:178
+#: includes/pro/class-alg-wc-ccf-pro-my-account.php:181
 msgid "This order can not be changed any more."
 msgstr ""
 
 #. Translators: %s: Field label.
-#: includes/pro/class-alg-wc-ccf-pro-my-account.php:205
+#: includes/pro/class-alg-wc-ccf-pro-my-account.php:208
 #, php-format
 msgid "%s is a required field."
 msgstr ""
 
-#: includes/pro/class-alg-wc-ccf-pro-my-account.php:261
+#: includes/pro/class-alg-wc-ccf-pro-my-account.php:264
 msgid "The customer changed the checkout answers."
 msgstr ""
 
-#: includes/pro/class-alg-wc-ccf-pro-my-account.php:264
+#: includes/pro/class-alg-wc-ccf-pro-my-account.php:267
 msgid "Your changes are saved."
 msgstr ""
 
